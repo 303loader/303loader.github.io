@@ -1,4 +1,4 @@
-/* 303 Loader — falling stars, spotlight, music */
+/* 303 Loader — star field, spotlight, music */
 (function () {
   "use strict";
 
@@ -6,54 +6,42 @@
 
   var canvas = document.getElementById("bg");
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
-  var stars = [], twinkles = [], dust = [];
+  var twinkles = [], meteors = [];
   var width = 0, height = 0, dpr = 1, raf = 0, lastTime = 0;
+  var clock = 0, nextMeteorAt = 1.4;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
-  function makeStar(initial) {
-    var speed = rand(760, 1850);
+  function makeMeteor() {
+    var speed = rand(720, 1020);
+    var slant = rand(-0.075, 0.075);
+    var len = rand(150, 250);
     return {
-      x: rand(-140, width + 140),
-      y: initial ? rand(0, height) : rand(-height * 0.9, -60),
-      speed: speed,
-      len: rand(36, 118) * (0.6 + speed / 1900),
-      w: rand(0.6, 1.9),
-      a: rand(0.32, 0.92),
-      slant: rand(0.1, 0.26),
-      pink: Math.random() > 0.2
+      x: rand(width * 0.15, width * 0.85),
+      y: -len - 40,
+      vx: speed * slant,
+      vy: speed,
+      len: len,
+      w: rand(1.3, 2.3),
+      a: rand(0.7, 0.95),
+      slant: slant
     };
   }
 
   function buildField() {
-    var count = Math.max(34, Math.min(130, Math.round((width * height) / 15000)));
-    stars = [];
-    for (var i = 0; i < count; i++) stars.push(makeStar(true));
-
-    var tw = Math.max(40, Math.min(130, Math.round((width * height) / 17000)));
+    var count = Math.max(45, Math.min(90, Math.round((width * height) / 24000)));
     twinkles = [];
-    for (var j = 0; j < tw; j++) {
+    for (var i = 0; i < count; i++) {
       twinkles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: rand(0.5, 2.0),
-        base: rand(0.18, 0.7),
+        r: rand(0.5, 1.9),
+        base: rand(0.18, 0.62),
         phase: Math.random() * Math.PI * 2,
-        speed: rand(0.5, 2.1),
-        pink: Math.random() > 0.28,
-        flare: Math.random() > 0.84
-      });
-    }
-
-    dust = [];
-    for (var k = 0; k < 70; k++) {
-      dust.push({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: rand(0.4, 1.1),
-        vx: rand(-5, 5),
-        vy: rand(7, 22),
-        a: rand(0.05, 0.16)
+        speed: rand(0.5, 2.0),
+        pink: Math.random() > 0.3,
+        flare: Math.random() > 0.85,
+        halo: Math.random() > 0.7
       });
     }
   }
@@ -71,38 +59,45 @@
     buildField();
   }
 
-  function drawStars(dt) {
-    for (var i = 0; i < stars.length; i++) {
-      var s = stars[i];
-      s.x += s.speed * s.slant * dt;
-      s.y += s.speed * dt;
-      if (s.y - s.len > height + 40 || s.x - s.len > width + 80) {
-        stars[i] = makeStar(false);
+  function drawMeteors(dt) {
+    for (var i = meteors.length - 1; i >= 0; i--) {
+      var m = meteors[i];
+      m.x += m.vx * dt;
+      m.y += m.vy * dt;
+      if (m.y - m.len > height + 60) {
+        meteors.splice(i, 1);
         continue;
       }
 
-      var tx = s.x - s.len * s.slant;
-      var ty = s.y - s.len;
-      var col = s.pink ? "255,47,146" : "225,205,245";
-      var head = s.pink ? "255,205,232" : "255,255,255";
+      var tx = m.x - m.len * m.slant;
+      var ty = m.y - m.len;
 
-      ctx.strokeStyle = "rgba(" + col + "," + (s.a * 0.16).toFixed(3) + ")";
-      ctx.lineWidth = s.w * 3.6;
+      ctx.strokeStyle = "rgba(255,47,146," + (m.a * 0.13).toFixed(3) + ")";
+      ctx.lineWidth = m.w * 5;
       ctx.beginPath();
       ctx.moveTo(tx, ty);
-      ctx.lineTo(s.x, s.y);
+      ctx.lineTo(m.x, m.y);
       ctx.stroke();
 
-      ctx.strokeStyle = "rgba(" + col + "," + s.a.toFixed(3) + ")";
-      ctx.lineWidth = s.w;
+      var grad = ctx.createLinearGradient(tx, ty, m.x, m.y);
+      grad.addColorStop(0, "rgba(255,47,146,0)");
+      grad.addColorStop(0.55, "rgba(255,47,146," + (m.a * 0.32).toFixed(3) + ")");
+      grad.addColorStop(0.88, "rgba(255,150,200," + (m.a * 0.9).toFixed(3) + ")");
+      grad.addColorStop(1, "rgba(255,235,245," + m.a.toFixed(3) + ")");
+      ctx.strokeStyle = grad;
+      ctx.lineWidth = m.w;
       ctx.beginPath();
       ctx.moveTo(tx, ty);
-      ctx.lineTo(s.x, s.y);
+      ctx.lineTo(m.x, m.y);
       ctx.stroke();
 
-      ctx.fillStyle = "rgba(" + head + "," + s.a.toFixed(3) + ")";
+      var halo = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.w * 8);
+      halo.addColorStop(0, "rgba(255,235,245," + m.a.toFixed(3) + ")");
+      halo.addColorStop(0.32, "rgba(255,80,165," + (m.a * 0.42).toFixed(3) + ")");
+      halo.addColorStop(1, "rgba(255,47,146,0)");
+      ctx.fillStyle = halo;
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.w * 0.9, 0, Math.PI * 2);
+      ctx.arc(m.x, m.y, m.w * 8, 0, Math.PI * 2);
       ctx.fill();
     }
   }
@@ -111,12 +106,19 @@
     for (var i = 0; i < twinkles.length; i++) {
       var s = twinkles[i];
       var pulse = 0.5 + 0.5 * Math.sin(t * s.speed + s.phase);
-      var a = s.base * (0.35 + 0.65 * pulse);
+      var a = s.base * (0.28 + 0.72 * pulse);
       var col = s.pink ? "255,64,152" : "235,225,255";
 
-      if (s.flare && pulse > 0.55) {
-        var len = s.r * (5 + 7 * pulse);
-        ctx.strokeStyle = "rgba(" + col + "," + (a * 0.5).toFixed(3) + ")";
+      if (s.halo) {
+        ctx.fillStyle = "rgba(" + col + "," + (a * 0.1).toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r * 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (s.flare && pulse > 0.5) {
+        var len = s.r * (5 + 6 * pulse);
+        ctx.strokeStyle = "rgba(" + col + "," + (a * 0.55).toFixed(3) + ")";
         ctx.lineWidth = 0.8;
         ctx.beginPath();
         ctx.moveTo(s.x - len, s.y);
@@ -128,44 +130,26 @@
 
       ctx.fillStyle = "rgba(" + col + "," + a.toFixed(3) + ")";
       ctx.beginPath();
-      ctx.arc(s.x, s.y, s.r * (0.8 + 0.5 * pulse), 0, Math.PI * 2);
+      ctx.arc(s.x, s.y, s.r * (0.8 + 0.45 * pulse), 0, Math.PI * 2);
       ctx.fill();
-    }
-  }
-
-  function drawDust() {
-    for (var i = 0; i < dust.length; i++) {
-      var d = dust[i];
-      ctx.fillStyle = "rgba(255,120,185," + d.a + ")";
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function advanceDust(dt) {
-    for (var i = 0; i < dust.length; i++) {
-      var d = dust[i];
-      d.x += d.vx * dt;
-      d.y += d.vy * dt;
-      if (d.y > height + 6) { d.y = -6; d.x = Math.random() * width; }
-      if (d.x < -6) d.x = width + 6;
-      if (d.x > width + 6) d.x = -6;
     }
   }
 
   function frame(now) {
     if (!ctx) return;
-    var t = now / 1000;
     var dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
     lastTime = now;
+    clock += dt;
+
+    if (clock >= nextMeteorAt && meteors.length === 0) {
+      meteors.push(makeMeteor());
+      nextMeteorAt = clock + 4 + rand(-0.25, 0.25);
+    }
 
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "lighter";
-    advanceDust(dt);
-    drawDust();
-    drawStars(dt);
-    drawTwinkles(t);
+    drawMeteors(dt);
+    drawTwinkles(clock);
     ctx.globalCompositeOperation = "source-over";
     raf = window.requestAnimationFrame(frame);
   }
@@ -175,6 +159,9 @@
     resize();
     window.cancelAnimationFrame(raf);
     lastTime = 0;
+    clock = 0;
+    nextMeteorAt = 1.4;
+    meteors = [];
     raf = window.requestAnimationFrame(frame);
   }
 
@@ -225,9 +212,7 @@
     if (!btn) return;
 
     var VOLUME = 0.36;
-    var wanted = true;
-    try { wanted = window.localStorage.getItem("303_music") !== "off"; } catch (e) {}
-
+    var wanted = true; // every visit tries to start with music on
     var actx = null, buffer = null, source = null, gainNode = null;
     var loading = false, fallback = null;
 
@@ -236,10 +221,6 @@
       if (label) label.textContent = on ? "Music on" : "Play music";
     }
     ui(false);
-
-    function remember(on) {
-      try { window.localStorage.setItem("303_music", on ? "on" : "off"); } catch (e) {}
-    }
 
     function audioContext() {
       var AC = window.AudioContext || window.webkitAudioContext;
@@ -281,7 +262,7 @@
       var c = audioContext();
       if (!c || !window.fetch) { startFallback(); return; }
       loading = true;
-      window.fetch("assets/music.mp3?v=3")
+      window.fetch("assets/music.mp3?v=4")
         .then(function (r) {
           if (!r.ok) throw new Error("music " + r.status);
           return r.arrayBuffer();
@@ -307,7 +288,7 @@
         if (wanted) fallback.play().catch(function () { ui(false); });
         return;
       }
-      fallback = new Audio("assets/music.mp3?v=3");
+      fallback = new Audio("assets/music.mp3?v=4");
       fallback.loop = true;
       fallback.volume = VOLUME;
       fallback.addEventListener("playing", function () { if (wanted) ui(true); });
@@ -340,11 +321,9 @@
     btn.addEventListener("click", function () {
       if (btn.getAttribute("aria-pressed") === "true") {
         wanted = false;
-        remember(false);
         stop();
       } else {
         wanted = true;
-        remember(true);
         play();
       }
     });
@@ -364,11 +343,14 @@
       window.addEventListener(name, unlock, { passive: true });
     });
 
-    if (wanted) {
-      loadTrack();
-      // Try to start right away in case the browser allows it.
-      if (actx && actx.state === "running" && buffer) playBuffer();
-    }
+    // Some browsers allow sound again once the tab is focused.
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden && wanted && buffer && actx && actx.state === "suspended") {
+        playBuffer();
+      }
+    });
+
+    if (wanted) loadTrack();
   })();
 
   start();
