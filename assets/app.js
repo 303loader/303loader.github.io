@@ -9,6 +9,7 @@
   var storedMode = document.body.getAttribute("data-mode");
   var mode = (storedMode === "matrix" || storedMode === "space")
     ? storedMode : (Math.random() < 0.5 ? "matrix" : "space");
+  document.body.setAttribute("data-mode", mode);
   document.body.classList.toggle("matrix", mode === "matrix");
 
   var twinkles = [], meteors = [], nextMeteorAt = 1.0;
@@ -324,7 +325,7 @@
   function initMusic() {
     var btn = document.getElementById("musicBtn");
     var label = document.getElementById("musicLabel");
-    if (!btn) return { setActive: function () {} };
+    if (!btn) return;
 
     var TRACKS = [
       { url: "assets/theme-space.mp3?v=8", volume: 0.32, buffer: null, source: null, gain: null, loading: false },
@@ -458,17 +459,6 @@
       if (wanted) fallbackEl.play().catch(function () { ui(false); });
     }
 
-    function setActive(index) {
-      active = index;
-      if (fallbackEl) {
-        fallbackEl.volume = TRACKS[active].volume;
-        if (wanted) startFallback();
-      }
-      if (!wanted) return;
-      if (!TRACKS[index].buffer) { loadTrack(index); return; }
-      play();
-    }
-
     btn.addEventListener("click", function () {
       if (btn.getAttribute("aria-pressed") === "true") {
         wanted = false;
@@ -496,40 +486,9 @@
       loadTrack(active);
       play();
     }
-
-    return { setActive: setActive };
   }
 
-  var music = initMusic();
-
-  /* ---------------------------------------------------------------- */
-  /* screen switch                                                    */
-  /* ---------------------------------------------------------------- */
-  var spaceBtn = document.getElementById("spaceMode");
-  var matrixBtn = document.getElementById("matrixMode");
-
-  function paintModeUI() {
-    document.body.setAttribute("data-mode", mode);
-    document.body.classList.toggle("matrix", mode === "matrix");
-    if (spaceBtn) spaceBtn.setAttribute("aria-pressed", mode === "space" ? "true" : "false");
-    if (matrixBtn) matrixBtn.setAttribute("aria-pressed", mode === "matrix" ? "true" : "false");
-  }
-  paintModeUI();
-
-  function setMode(next) {
-    if (next === mode) return;
-    mode = next;
-    paintModeUI();
-    window.cancelAnimationFrame(raf);
-    lastTime = 0;
-    clock = 0;
-    resetScene();
-    raf = window.requestAnimationFrame(frame);
-    if (music) music.setActive(mode === "matrix" ? 1 : 0);
-  }
-
-  if (spaceBtn) spaceBtn.addEventListener("click", function () { setMode("space"); });
-  if (matrixBtn) matrixBtn.addEventListener("click", function () { setMode("matrix"); });
+  initMusic();
 
   start();
 })();

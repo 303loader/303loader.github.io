@@ -367,44 +367,6 @@ h1 span {
 .sound[aria-pressed="true"] .sound-bars i:nth-child(3) { animation-delay: -0.46s; animation-duration: 0.84s; }
 .sound[aria-pressed="true"] .sound-bars i:nth-child(4) { animation-delay: -0.14s; animation-duration: 0.7s; }
 
-/* background screen switch */
-.modes {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  z-index: 9;
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: rgba(8, 6, 12, 0.66);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 1.15s both;
-}
-.mode {
-  border: 0;
-  background: transparent;
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  padding: 7px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-}
-.mode:hover { color: var(--text); }
-.mode[aria-pressed="true"] {
-  color: #fff;
-  background: rgba(255, 47, 146, 0.16);
-  box-shadow: inset 0 0 0 1px rgba(255, 47, 146, 0.35);
-}
-.mode:focus-visible { outline: 1px solid var(--pink); outline-offset: 2px; }
-
 /* matrix screen */
 body.matrix { background: #000; }
 body.matrix::after {
@@ -496,8 +458,6 @@ body.matrix::after {
   .download { padding: 16px 30px; letter-spacing: 0.18em; }
   .join { margin-top: 42px; }
   .sound { right: 12px; bottom: 12px; padding: 9px 12px; }
-  .modes { top: 12px; right: 12px; }
-  .mode { padding: 6px 10px; }
 }
 
 /* Minimal private page */
