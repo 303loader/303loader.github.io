@@ -2,7 +2,6 @@
 (function () {
   "use strict";
 
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var config = window.LOADER_CONFIG || {};
 
   var canvas = document.getElementById("bg");
@@ -75,13 +74,11 @@
   function drawStars(dt) {
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
-      if (!reduced) {
-        s.x += s.speed * s.slant * dt;
-        s.y += s.speed * dt;
-        if (s.y - s.len > height + 40 || s.x - s.len > width + 80) {
-          stars[i] = makeStar(false);
-          continue;
-        }
+      s.x += s.speed * s.slant * dt;
+      s.y += s.speed * dt;
+      if (s.y - s.len > height + 40 || s.x - s.len > width + 80) {
+        stars[i] = makeStar(false);
+        continue;
       }
 
       var tx = s.x - s.len * s.slant;
@@ -178,16 +175,6 @@
     resize();
     window.cancelAnimationFrame(raf);
     lastTime = 0;
-
-    if (reduced) {
-      ctx.clearRect(0, 0, width, height);
-      ctx.globalCompositeOperation = "lighter";
-      drawDust();
-      drawStars(0);
-      drawTwinkles(0);
-      ctx.globalCompositeOperation = "source-over";
-      return;
-    }
     raf = window.requestAnimationFrame(frame);
   }
 
@@ -198,7 +185,7 @@
 
   /* mouse spotlight */
   var spotlight = document.getElementById("spotlight");
-  if (spotlight && !reduced && window.matchMedia("(pointer: fine)").matches) {
+  if (spotlight && window.matchMedia("(pointer: fine)").matches) {
     var sx = window.innerWidth / 2, sy = window.innerHeight / 2;
     var tx = sx, ty = sy;
     window.addEventListener("mousemove", function (e) {
@@ -294,7 +281,7 @@
       var c = audioContext();
       if (!c || !window.fetch) { startFallback(); return; }
       loading = true;
-      window.fetch("assets/music.mp3")
+      window.fetch("assets/music.mp3?v=3")
         .then(function (r) {
           if (!r.ok) throw new Error("music " + r.status);
           return r.arrayBuffer();
@@ -320,7 +307,7 @@
         if (wanted) fallback.play().catch(function () { ui(false); });
         return;
       }
-      fallback = new Audio("assets/music.mp3");
+      fallback = new Audio("assets/music.mp3?v=3");
       fallback.loop = true;
       fallback.volume = VOLUME;
       fallback.addEventListener("playing", function () { if (wanted) ui(true); });
