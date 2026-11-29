@@ -13,19 +13,32 @@
   function rand(a, b) { return a + Math.random() * (b - a); }
 
   function makeMeteor() {
-    var speed = rand(720, 1020);
-    var slant = rand(-0.075, 0.075);
-    var len = rand(150, 250);
+    var big = Math.random() < 0.16;
+    var speed = big ? rand(950, 1250) : rand(620, 1050);
+    var slant = rand(-0.06, 0.06);
+    var len = big ? rand(240, 360) : rand(110, 220);
     return {
-      x: rand(width * 0.15, width * 0.85),
+      x: rand(width * 0.12, width * 0.88),
       y: -len - 40,
       vx: speed * slant,
       vy: speed,
       len: len,
-      w: rand(1.3, 2.3),
-      a: rand(0.7, 0.95),
-      slant: slant
+      w: big ? rand(2.2, 3.0) : rand(1.1, 2.0),
+      a: big ? rand(0.9, 1.0) : rand(0.6, 0.9),
+      slant: slant,
+      pink: Math.random() > 0.12,
+      phase: rand(0, Math.PI * 2),
+      big: big
     };
+  }
+
+  // Real meteors are irregular: mostly a long wait, sometimes a quick second one.
+  function scheduleNext() {
+    if (Math.random() < 0.2) {
+      nextMeteorAt = clock + rand(2.2, 3.6);
+    } else {
+      nextMeteorAt = clock + rand(4, 10);
+    }
   }
 
   function buildField() {
@@ -71,19 +84,24 @@
 
       var tx = m.x - m.len * m.slant;
       var ty = m.y - m.len;
+      var base = m.pink ? "255,47,146" : "205,195,255";
+      var mid = m.pink ? "255,150,200" : "230,225,255";
+      var head = m.pink ? "255,235,245" : "255,255,255";
+      var flick = 0.86 + 0.14 * Math.sin(clock * 24 + m.phase);
+      var a = m.a * flick;
 
-      ctx.strokeStyle = "rgba(255,47,146," + (m.a * 0.13).toFixed(3) + ")";
-      ctx.lineWidth = m.w * 5;
+      ctx.strokeStyle = "rgba(" + base + "," + (a * 0.13).toFixed(3) + ")";
+      ctx.lineWidth = m.w * (m.big ? 7 : 5);
       ctx.beginPath();
       ctx.moveTo(tx, ty);
       ctx.lineTo(m.x, m.y);
       ctx.stroke();
 
       var grad = ctx.createLinearGradient(tx, ty, m.x, m.y);
-      grad.addColorStop(0, "rgba(255,47,146,0)");
-      grad.addColorStop(0.55, "rgba(255,47,146," + (m.a * 0.32).toFixed(3) + ")");
-      grad.addColorStop(0.88, "rgba(255,150,200," + (m.a * 0.9).toFixed(3) + ")");
-      grad.addColorStop(1, "rgba(255,235,245," + m.a.toFixed(3) + ")");
+      grad.addColorStop(0, "rgba(" + base + ",0)");
+      grad.addColorStop(0.55, "rgba(" + base + "," + (a * 0.32).toFixed(3) + ")");
+      grad.addColorStop(0.88, "rgba(" + mid + "," + (a * 0.9).toFixed(3) + ")");
+      grad.addColorStop(1, "rgba(" + head + "," + a.toFixed(3) + ")");
       ctx.strokeStyle = grad;
       ctx.lineWidth = m.w;
       ctx.beginPath();
@@ -92,9 +110,9 @@
       ctx.stroke();
 
       var halo = ctx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.w * 8);
-      halo.addColorStop(0, "rgba(255,235,245," + m.a.toFixed(3) + ")");
-      halo.addColorStop(0.32, "rgba(255,80,165," + (m.a * 0.42).toFixed(3) + ")");
-      halo.addColorStop(1, "rgba(255,47,146,0)");
+      halo.addColorStop(0, "rgba(" + head + "," + a.toFixed(3) + ")");
+      halo.addColorStop(0.32, "rgba(" + mid + "," + (a * 0.42).toFixed(3) + ")");
+      halo.addColorStop(1, "rgba(" + base + ",0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
       ctx.arc(m.x, m.y, m.w * 8, 0, Math.PI * 2);
@@ -143,7 +161,7 @@
 
     if (clock >= nextMeteorAt && meteors.length === 0) {
       meteors.push(makeMeteor());
-      nextMeteorAt = clock + 4 + rand(-0.25, 0.25);
+      scheduleNext();
     }
 
     ctx.clearRect(0, 0, width, height);
@@ -160,7 +178,7 @@
     window.cancelAnimationFrame(raf);
     lastTime = 0;
     clock = 0;
-    nextMeteorAt = 1.4;
+    nextMeteorAt = rand(1.2, 2.8);
     meteors = [];
     raf = window.requestAnimationFrame(frame);
   }
@@ -262,7 +280,7 @@
       var c = audioContext();
       if (!c || !window.fetch) { startFallback(); return; }
       loading = true;
-      window.fetch("assets/music.mp3?v=4")
+      window.fetch("assets/music.mp3?v=5")
         .then(function (r) {
           if (!r.ok) throw new Error("music " + r.status);
           return r.arrayBuffer();
@@ -288,7 +306,7 @@
         if (wanted) fallback.play().catch(function () { ui(false); });
         return;
       }
-      fallback = new Audio("assets/music.mp3?v=4");
+      fallback = new Audio("assets/music.mp3?v=5");
       fallback.loop = true;
       fallback.volume = VOLUME;
       fallback.addEventListener("playing", function () { if (wanted) ui(true); });
