@@ -10,12 +10,17 @@
   <meta name="referrer" content="no-referrer">
   <title>303 Loader</title>
   <link rel="icon" href="assets/logo-mark.png">
-  <link rel="stylesheet" href="assets/style-v5.css">
+  <link rel="stylesheet" href="assets/style-v6.css">
 </head>
 <body>
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="spotlight" id="spotlight" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
+
+  <div class="modes" role="group" aria-label="Background mode">
+    <button class="mode" id="spaceMode" type="button" aria-pressed="true">Space</button>
+    <button class="mode" id="matrixMode" type="button" aria-pressed="false">Matrix</button>
+  </div>
 
   <main class="screen">
     <div class="logo-wrap">
@@ -51,7 +56,7 @@
     <span id="musicLabel">Play music</span>
   </button>
 
-  <script src="config.js?v=5"></script>
-  <script src="assets/app-v5.js"></script>
+  <script src="config.js?v=6"></script>
+  <script src="assets/app-v6.js"></script>
 </body>
 </html>

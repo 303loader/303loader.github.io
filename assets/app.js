@@ -1,22 +1,26 @@
-/* 303 Loader — star field, spotlight, music */
+/* 303 Loader — space / matrix backgrounds, spotlight, music */
 (function () {
   "use strict";
 
   var config = window.LOADER_CONFIG || {};
-
   var canvas = document.getElementById("bg");
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
-  var twinkles = [], meteors = [];
-  var width = 0, height = 0, dpr = 1, raf = 0, lastTime = 0;
-  var clock = 0, nextMeteorAt = 1.4;
+  var width = 0, height = 0, dpr = 1, raf = 0, lastTime = 0, clock = 0;
+  var mode = "space";
+
+  var twinkles = [], meteors = [], nextMeteorAt = 1.0;
+  var matrixColumns = [], matrixFont = 17, matrixTick = -1;
 
   function rand(a, b) { return a + Math.random() * (b - a); }
 
+  /* ---------------------------------------------------------------- */
+  /* space                                                            */
+  /* ---------------------------------------------------------------- */
   function makeMeteor() {
     var big = Math.random() < 0.16;
-    var speed = big ? rand(950, 1250) : rand(620, 1050);
+    var speed = big ? rand(950, 1250) : rand(680, 1050);
     var slant = rand(-0.06, 0.06);
-    var len = big ? rand(240, 360) : rand(110, 220);
+    var len = big ? rand(240, 360) : rand(120, 220);
     return {
       x: rand(width * 0.12, width * 0.88),
       y: -len - 40,
@@ -32,13 +36,8 @@
     };
   }
 
-  // Real meteors are irregular: mostly a long wait, sometimes a quick second one.
   function scheduleNext() {
-    if (Math.random() < 0.2) {
-      nextMeteorAt = clock + rand(2.2, 3.6);
-    } else {
-      nextMeteorAt = clock + rand(4, 10);
-    }
+    nextMeteorAt = clock + 2.0;
   }
 
   function buildField() {
@@ -57,19 +56,6 @@
         halo: Math.random() > 0.7
       });
     }
-  }
-
-  function resize() {
-    if (!canvas) return;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    buildField();
   }
 
   function drawMeteors(dt) {
@@ -153,22 +139,131 @@
     }
   }
 
+  /* ---------------------------------------------------------------- */
+  /* matrix                                                           */
+  /* ---------------------------------------------------------------- */
+  var GLYPHS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ<>[]{}$#@%&*+-=/\\";
+
+  function randomGlyph() {
+    return GLYPHS[(Math.random() * GLYPHS.length) | 0];
+  }
+
+  function buildMatrix() {
+    matrixFont = width < 600 ? 14 : 17;
+    var count = Math.ceil(width / matrixFont) + 1;
+    matrixColumns = [];
+    for (var i = 0; i < count; i++) {
+      var y = rand(-height, height);
+      matrixColumns.push({
+        x: i * matrixFont + matrixFont / 2,
+        y: y,
+        speed: rand(160, 430),
+        glyph: randomGlyph(),
+        row: Math.floor(y / matrixFont),
+        tick: -1,
+        bright: Math.random() > 0.86
+      });
+    }
+
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, width, height);
+
+    // pre-draw short trails so the screen is already raining when it opens
+    ctx.font = "bold " + matrixFont + "px Consolas, 'Courier New', monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    for (var j = 0; j < matrixColumns.length; j++) {
+      var c = matrixColumns[j];
+      var trail = 6 + ((Math.random() * 9) | 0);
+      for (var k = 0; k < trail; k++) {
+        var py = c.y - k * matrixFont;
+        if (py < 0 || py > height + matrixFont) continue;
+        var alpha = (1 - k / trail) * 0.62;
+        ctx.fillStyle = "rgba(0,255,106," + alpha.toFixed(3) + ")";
+        ctx.fillText(randomGlyph(), c.x, py);
+      }
+    }
+  }
+
+  function drawMatrix(dt) {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "rgba(0,0,0,0.11)";
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.font = "bold " + matrixFont + "px Consolas, 'Courier New', monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    var tick = Math.floor(clock / 0.2);
+    for (var i = 0; i < matrixColumns.length; i++) {
+      var c = matrixColumns[i];
+      c.y += c.speed * dt;
+      if (c.y > height + matrixFont * 2) {
+        c.y = rand(-matrixFont * 12, -matrixFont);
+        c.speed = rand(160, 430);
+        c.bright = Math.random() > 0.86;
+        c.row = Math.floor(c.y / matrixFont);
+        c.tick = -1;
+      }
+
+      var row = Math.floor(c.y / matrixFont);
+      if (row !== c.row || tick !== c.tick) {
+        c.row = row;
+        c.tick = tick;
+        c.glyph = randomGlyph();
+        ctx.fillStyle = c.bright ? "#e8fff0" : "#7dffa4";
+        ctx.fillText(c.glyph, c.x, row * matrixFont);
+      }
+    }
+  }
+
+  /* ---------------------------------------------------------------- */
+  /* canvas lifecycle                                                 */
+  /* ---------------------------------------------------------------- */
+  function resize() {
+    if (!canvas) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    canvas.style.width = width + "px";
+    canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function resetScene() {
+    ctx.globalCompositeOperation = "source-over";
+    ctx.clearRect(0, 0, width, height);
+    if (mode === "matrix") {
+      buildMatrix();
+    } else {
+      buildField();
+      meteors = [];
+      nextMeteorAt = 1.0;
+    }
+  }
+
   function frame(now) {
     if (!ctx) return;
     var dt = lastTime ? Math.min((now - lastTime) / 1000, 0.05) : 0.016;
     lastTime = now;
     clock += dt;
 
-    if (clock >= nextMeteorAt && meteors.length === 0) {
-      meteors.push(makeMeteor());
-      scheduleNext();
+    if (mode === "matrix") {
+      drawMatrix(dt);
+    } else {
+      if (clock >= nextMeteorAt && meteors.length === 0) {
+        meteors.push(makeMeteor());
+        scheduleNext();
+      }
+      ctx.clearRect(0, 0, width, height);
+      ctx.globalCompositeOperation = "lighter";
+      drawMeteors(dt);
+      drawTwinkles(clock);
+      ctx.globalCompositeOperation = "source-over";
     }
-
-    ctx.clearRect(0, 0, width, height);
-    ctx.globalCompositeOperation = "lighter";
-    drawMeteors(dt);
-    drawTwinkles(clock);
-    ctx.globalCompositeOperation = "source-over";
     raf = window.requestAnimationFrame(frame);
   }
 
@@ -178,8 +273,7 @@
     window.cancelAnimationFrame(raf);
     lastTime = 0;
     clock = 0;
-    nextMeteorAt = rand(1.2, 2.8);
-    meteors = [];
+    resetScene();
     raf = window.requestAnimationFrame(frame);
   }
 
@@ -221,18 +315,22 @@
   if (metaVersion && config.version) metaVersion.textContent = config.version;
   if (metaStatus && config.status) metaStatus.textContent = config.status;
 
-  /* ------------------------------------------------------------------ */
-  /* music                                                               */
-  /* ------------------------------------------------------------------ */
-  (function initMusic() {
+  /* ---------------------------------------------------------------- */
+  /* music: two loops, crossfaded                                    */
+  /* ---------------------------------------------------------------- */
+  function initMusic() {
     var btn = document.getElementById("musicBtn");
     var label = document.getElementById("musicLabel");
-    if (!btn) return;
+    if (!btn) return { setActive: function () {} };
 
-    var VOLUME = 0.36;
-    var wanted = true; // every visit tries to start with music on
-    var actx = null, buffer = null, source = null, gainNode = null;
-    var loading = false, fallback = null;
+    var TRACKS = [
+      { url: "assets/music.mp3?v=6", volume: 0.36, buffer: null, source: null, gain: null, loading: false },
+      { url: "assets/music-matrix.mp3?v=6", volume: 0.34, buffer: null, source: null, gain: null, loading: false }
+    ];
+    var wanted = true;
+    var active = 0;
+    var actx = null, master = null;
+    var fallbackEl = null;
 
     function ui(on) {
       btn.setAttribute("aria-pressed", on ? "true" : "false");
@@ -247,24 +345,54 @@
       return actx;
     }
 
-    function playBuffer() {
-      var c = audioContext();
-      if (!c || !buffer) return false;
-      if (!gainNode) {
-        gainNode = c.createGain();
-        gainNode.gain.value = 0;
-        gainNode.connect(c.destination);
+    function ensureMaster(c) {
+      if (!master) {
+        master = c.createGain();
+        master.gain.value = 0;
+        master.connect(c.destination);
       }
-      if (!source) {
-        source = c.createBufferSource();
-        source.buffer = buffer;
-        source.loop = true;
-        source.connect(gainNode);
-        source.start(0);
-      }
-      gainNode.gain.cancelScheduledValues(c.currentTime);
-      gainNode.gain.setTargetAtTime(VOLUME, c.currentTime, 0.6);
+    }
 
+    function startTrack(i) {
+      var c = audioContext();
+      var t = TRACKS[i];
+      if (!c || !t.buffer) return;
+      ensureMaster(c);
+      if (!t.gain) {
+        t.gain = c.createGain();
+        t.gain.gain.value = 0;
+        t.gain.connect(master);
+      }
+      if (!t.source) {
+        t.source = c.createBufferSource();
+        t.source.buffer = t.buffer;
+        t.source.loop = true;
+        t.source.connect(t.gain);
+        t.source.start(0);
+      }
+    }
+
+    function fadeActive() {
+      if (!actx) return;
+      var now = actx.currentTime;
+      for (var i = 0; i < TRACKS.length; i++) {
+        var t = TRACKS[i];
+        if (!t.gain) continue;
+        t.gain.gain.cancelScheduledValues(now);
+        t.gain.gain.setTargetAtTime(i === active ? t.volume : 0, now, 0.35);
+      }
+    }
+
+    function play() {
+      var c = audioContext();
+      if (!c) { startFallback(); return; }
+      ensureMaster(c);
+      master.gain.cancelScheduledValues(c.currentTime);
+      master.gain.setTargetAtTime(1, c.currentTime, 0.4);
+      for (var i = 0; i < TRACKS.length; i++) {
+        if (TRACKS[i].buffer) startTrack(i);
+      }
+      fadeActive();
       var resumed = c.resume();
       if (resumed && resumed.then) {
         resumed.then(function () {
@@ -272,15 +400,28 @@
         }).catch(function () { ui(false); });
       }
       if (c.state === "running" && wanted) ui(true);
-      return true;
     }
 
-    function loadTrack() {
-      if (loading || buffer) return;
+    function stop() {
+      if (master && actx) {
+        master.gain.cancelScheduledValues(actx.currentTime);
+        master.gain.setTargetAtTime(0, actx.currentTime, 0.18);
+        var c = actx;
+        window.setTimeout(function () {
+          if (!wanted && c.state === "running") c.suspend().catch(function () {});
+        }, 600);
+      }
+      if (fallbackEl) fallbackEl.pause();
+      ui(false);
+    }
+
+    function loadTrack(i) {
+      var t = TRACKS[i];
+      if (t.buffer || t.loading) return;
       var c = audioContext();
       if (!c || !window.fetch) { startFallback(); return; }
-      loading = true;
-      window.fetch("assets/music.mp3?v=5")
+      t.loading = true;
+      window.fetch(t.url)
         .then(function (r) {
           if (!r.ok) throw new Error("music " + r.status);
           return r.arrayBuffer();
@@ -291,49 +432,41 @@
           });
         })
         .then(function (decoded) {
-          buffer = decoded;
-          loading = false;
-          if (wanted) playBuffer();
+          t.buffer = decoded;
+          t.loading = false;
+          if (wanted) {
+            startTrack(i);
+            fadeActive();
+          }
         })
         .catch(function () {
-          loading = false;
+          t.loading = false;
           startFallback();
         });
     }
 
     function startFallback() {
-      if (fallback) {
-        if (wanted) fallback.play().catch(function () { ui(false); });
-        return;
+      if (!fallbackEl) {
+        fallbackEl = new Audio();
+        fallbackEl.loop = true;
+        fallbackEl.addEventListener("playing", function () { if (wanted) ui(true); });
+        fallbackEl.addEventListener("pause", function () { ui(false); });
       }
-      fallback = new Audio("assets/music.mp3?v=5");
-      fallback.loop = true;
-      fallback.volume = VOLUME;
-      fallback.addEventListener("playing", function () { if (wanted) ui(true); });
-      fallback.addEventListener("pause", function () { ui(false); });
-      if (wanted) fallback.play().catch(function () { ui(false); });
+      fallbackEl.volume = TRACKS[active].volume;
+      var url = TRACKS[active].url;
+      if (fallbackEl.src.indexOf(url.split("?")[0]) === -1) fallbackEl.src = url;
+      if (wanted) fallbackEl.play().catch(function () { ui(false); });
     }
 
-    function stop() {
-      if (gainNode && actx) {
-        gainNode.gain.cancelScheduledValues(actx.currentTime);
-        gainNode.gain.setTargetAtTime(0, actx.currentTime, 0.18);
-        var c = actx;
-        window.setTimeout(function () {
-          if (!wanted && c.state === "running") c.suspend().catch(function () {});
-        }, 500);
+    function setActive(index) {
+      active = index;
+      if (fallbackEl) {
+        fallbackEl.volume = TRACKS[active].volume;
+        if (wanted) startFallback();
       }
-      if (fallback) fallback.pause();
-      ui(false);
-    }
-
-    function play() {
-      if (buffer) { playBuffer(); return; }
-      if (fallback) {
-        fallback.play().then(function () { ui(true); }).catch(function () { ui(false); });
-        return;
-      }
-      loadTrack();
+      if (!wanted) return;
+      if (!TRACKS[index].buffer) { loadTrack(index); return; }
+      play();
     }
 
     btn.addEventListener("click", function () {
@@ -346,30 +479,52 @@
       }
     });
 
-    // Browsers block sound until the first interaction. Start on the first one.
     function unlock() {
       if (!wanted) return;
-      if (fallback && fallback.paused) {
-        fallback.play().then(function () { ui(true); }).catch(function () {});
-        return;
-      }
-      if (actx && actx.state === "suspended" && buffer) {
-        playBuffer();
-      }
+      if (fallbackEl && fallbackEl.paused) { startFallback(); return; }
+      if (actx && actx.state === "suspended") play();
     }
     ["pointerdown", "keydown", "touchstart"].forEach(function (name) {
       window.addEventListener(name, unlock, { passive: true });
     });
 
-    // Some browsers allow sound again once the tab is focused.
     document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && wanted && buffer && actx && actx.state === "suspended") {
-        playBuffer();
-      }
+      if (!document.hidden && wanted && actx && actx.state === "suspended") play();
     });
 
-    if (wanted) loadTrack();
-  })();
+    if (wanted) {
+      loadTrack(0);
+      loadTrack(1);
+      play();
+    }
+
+    return { setActive: setActive };
+  }
+
+  var music = initMusic();
+
+  /* ---------------------------------------------------------------- */
+  /* screen switch                                                    */
+  /* ---------------------------------------------------------------- */
+  var spaceBtn = document.getElementById("spaceMode");
+  var matrixBtn = document.getElementById("matrixMode");
+
+  function setMode(next) {
+    if (next === mode) return;
+    mode = next;
+    document.body.classList.toggle("matrix", mode === "matrix");
+    if (spaceBtn) spaceBtn.setAttribute("aria-pressed", mode === "space" ? "true" : "false");
+    if (matrixBtn) matrixBtn.setAttribute("aria-pressed", mode === "matrix" ? "true" : "false");
+    window.cancelAnimationFrame(raf);
+    lastTime = 0;
+    clock = 0;
+    resetScene();
+    raf = window.requestAnimationFrame(frame);
+    if (music) music.setActive(mode === "matrix" ? 1 : 0);
+  }
+
+  if (spaceBtn) spaceBtn.addEventListener("click", function () { setMode("space"); });
+  if (matrixBtn) matrixBtn.addEventListener("click", function () { setMode("matrix"); });
 
   start();
 })();
