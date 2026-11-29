@@ -6,7 +6,10 @@
   var canvas = document.getElementById("bg");
   var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
   var width = 0, height = 0, dpr = 1, raf = 0, lastTime = 0, clock = 0;
-  var mode = "space";
+  var storedMode = document.body.getAttribute("data-mode");
+  var mode = (storedMode === "matrix" || storedMode === "space")
+    ? storedMode : (Math.random() < 0.5 ? "matrix" : "space");
+  document.body.classList.toggle("matrix", mode === "matrix");
 
   var twinkles = [], meteors = [], nextMeteorAt = 1.0;
   var matrixColumns = [], matrixFont = 17, matrixTick = -1;
@@ -180,7 +183,7 @@
         var py = c.y - k * matrixFont;
         if (py < 0 || py > height + matrixFont) continue;
         var alpha = (1 - k / trail) * 0.62;
-        ctx.fillStyle = "rgba(0,255,106," + alpha.toFixed(3) + ")";
+        ctx.fillStyle = "rgba(255,47,146," + alpha.toFixed(3) + ")";
         ctx.fillText(randomGlyph(), c.x, py);
       }
     }
@@ -212,7 +215,7 @@
         c.row = row;
         c.tick = tick;
         c.glyph = randomGlyph();
-        ctx.fillStyle = c.bright ? "#e8fff0" : "#7dffa4";
+        ctx.fillStyle = c.bright ? "#ffe3f1" : "#ff4fa3";
         ctx.fillText(c.glyph, c.x, row * matrixFont);
       }
     }
@@ -328,7 +331,7 @@
       { url: "assets/music-matrix.mp3?v=6", volume: 0.34, buffer: null, source: null, gain: null, loading: false }
     ];
     var wanted = true;
-    var active = 0;
+    var active = mode === "matrix" ? 1 : 0;
     var actx = null, master = null;
     var fallbackEl = null;
 
@@ -509,12 +512,17 @@
   var spaceBtn = document.getElementById("spaceMode");
   var matrixBtn = document.getElementById("matrixMode");
 
-  function setMode(next) {
-    if (next === mode) return;
-    mode = next;
+  function paintModeUI() {
     document.body.classList.toggle("matrix", mode === "matrix");
     if (spaceBtn) spaceBtn.setAttribute("aria-pressed", mode === "space" ? "true" : "false");
     if (matrixBtn) matrixBtn.setAttribute("aria-pressed", mode === "matrix" ? "true" : "false");
+  }
+  paintModeUI();
+
+  function setMode(next) {
+    if (next === mode) return;
+    mode = next;
+    paintModeUI();
     window.cancelAnimationFrame(raf);
     lastTime = 0;
     clock = 0;
