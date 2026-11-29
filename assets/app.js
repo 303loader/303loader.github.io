@@ -327,8 +327,8 @@
     if (!btn) return { setActive: function () {} };
 
     var TRACKS = [
-      { url: "assets/music.mp3?v=6", volume: 0.36, buffer: null, source: null, gain: null, loading: false },
-      { url: "assets/music-matrix.mp3?v=6", volume: 0.34, buffer: null, source: null, gain: null, loading: false }
+      { url: "assets/theme-space.mp3?v=8", volume: 0.32, buffer: null, source: null, gain: null, loading: false },
+      { url: "assets/theme-matrix.mp3?v=8", volume: 0.30, buffer: null, source: null, gain: null, loading: false }
     ];
     var wanted = true;
     var active = mode === "matrix" ? 1 : 0;
@@ -389,12 +389,11 @@
     function play() {
       var c = audioContext();
       if (!c) { startFallback(); return; }
+      if (!TRACKS[active].buffer) loadTrack(active);
       ensureMaster(c);
       master.gain.cancelScheduledValues(c.currentTime);
       master.gain.setTargetAtTime(1, c.currentTime, 0.4);
-      for (var i = 0; i < TRACKS.length; i++) {
-        if (TRACKS[i].buffer) startTrack(i);
-      }
+      if (TRACKS[active].buffer) startTrack(active);
       fadeActive();
       var resumed = c.resume();
       if (resumed && resumed.then) {
@@ -437,10 +436,8 @@
         .then(function (decoded) {
           t.buffer = decoded;
           t.loading = false;
-          if (wanted) {
-            startTrack(i);
-            fadeActive();
-          }
+          if (wanted && i === active) startTrack(i);
+          fadeActive();
         })
         .catch(function () {
           t.loading = false;
@@ -496,8 +493,7 @@
     });
 
     if (wanted) {
-      loadTrack(0);
-      loadTrack(1);
+      loadTrack(active);
       play();
     }
 
@@ -513,6 +509,7 @@
   var matrixBtn = document.getElementById("matrixMode");
 
   function paintModeUI() {
+    document.body.setAttribute("data-mode", mode);
     document.body.classList.toggle("matrix", mode === "matrix");
     if (spaceBtn) spaceBtn.setAttribute("aria-pressed", mode === "space" ? "true" : "false");
     if (matrixBtn) matrixBtn.setAttribute("aria-pressed", mode === "matrix" ? "true" : "false");
