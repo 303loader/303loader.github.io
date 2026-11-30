@@ -24,6 +24,26 @@
     #authMsg.bad{color:#ff8a95}
     #authMsg.good{color:#5ee29a}
     .hidden{display:none!important}
+    .site-user{position:fixed;top:18px;right:18px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    .user-btn{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,47,146,.55);background:#1a1220;cursor:pointer;padding:0;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;font-family:inherit}
+    .user-btn img{width:100%;height:100%;object-fit:cover;display:none}
+    .user-menu{background:#12101a;border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;min-width:150px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+    .user-menu button{display:block;width:100%;background:none;border:0;color:#f0edf7;text-align:left;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}
+    .user-menu button:hover{background:rgba(255,47,146,.14)}
+    .account-modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.68);display:grid;place-items:center;padding:20px}
+    .account-card{width:min(390px,92vw);max-height:88vh;overflow:auto;background:#0f0d16;border:1px solid rgba(255,47,146,.3);border-radius:16px;padding:18px;position:relative;text-align:left}
+    .account-close{position:absolute;top:8px;right:12px;background:none;border:0;color:#a79db8;font-size:22px;line-height:1;cursor:pointer}
+    .account-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+    .account-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,47,146,.5);background:#1a1220;display:none}
+    .account-head b{font-size:16px;color:#fff}
+    .account-sub{color:#a79db8;font-size:11px}
+    .account-section-title{color:#a79db8;font-size:10px;letter-spacing:.14em;margin:14px 0 6px;text-transform:uppercase}
+    .product-box{background:#15121d;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px}
+    .product-name{font-weight:700;font-size:14px;color:#fff}
+    .product-meta{color:#a79db8;font-size:12px;margin-top:4px}
+    .product-meta.product-active{color:#5ee29a}
+    .account-btn{width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#f0edf7;font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}
+    .account-btn:hover{border-color:#ff2f92}
   </style>
 </head>
 <body>
@@ -46,7 +66,7 @@
 
     <h1>303 <span>LOADER</span></h1>
 
-    <a class="download" id="downloadBtn" href="download/303.exe?v=1.9.1" download>
+    <a class="download" id="downloadBtn" href="download/303.exe?v=2.0.0" download>
       <span>DOWNLOAD</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -55,8 +75,8 @@
 
     <div class="loader-meta" aria-label="Loader information">
       <div class="loader-meta-title" id="loaderName">303 Loader</div>
-      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-11-30 16:18</b></div>
-      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">1.9.1</b></div>
+      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-11-30 16:45</b></div>
+      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.0.0</b></div>
       <div class="loader-meta-row"><span style="display:inline-flex;align-items:center;gap:6px;align-self:center"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg>Cheat Status</span><b class="ok" id="loaderStatus">Undetected</b></div>
     </div>
 
@@ -81,6 +101,27 @@
     </a>
   </main>
 
+  <div class="site-user hidden" id="siteUser">
+    <button class="user-btn" id="userBtn" type="button" aria-label="Account"><img id="userImg" alt=""><span id="userInitial">?</span></button>
+    <div class="user-menu hidden" id="userMenu">
+      <button id="menuAccount" type="button">Account</button>
+      <button id="menuLogout" type="button">Log out</button>
+    </div>
+  </div>
+
+  <div class="account-modal hidden" id="accountModal">
+    <div class="account-card">
+      <button class="account-close" id="accountClose" type="button" aria-label="Close">&times;</button>
+      <div class="account-head"><img id="accountImg" alt=""><div><b id="accountName"></b><div class="account-sub">303 account</div></div></div>
+      <div class="account-section-title">Active products</div>
+      <div class="product-box" id="accountProducts"></div>
+      <div class="account-section-title">Profile picture</div>
+      <input type="file" id="avatarFile" accept="image/*" class="hidden">
+      <button class="account-btn" id="avatarPick" type="button">CHANGE PICTURE</button>
+      <div class="account-sub" id="accountMsg" style="margin-top:8px"></div>
+    </div>
+  </div>
+
   <button class="sound" id="musicBtn" type="button" aria-pressed="false" aria-label="Toggle music">
     <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
     <span id="musicLabel">Play music</span>
@@ -90,6 +131,10 @@
     (function () {
       var API = "https://303-accounts.vanta303.workers.dev";
       var mode = "login";
+      var token = localStorage.getItem("303_token") || "";
+      var nickName = localStorage.getItem("303_nick") || "";
+
+      var auth = document.getElementById("auth");
       var nick = document.getElementById("authNick");
       var pass = document.getElementById("authPass");
       var pass2 = document.getElementById("authPass2");
@@ -97,7 +142,89 @@
       var msg = document.getElementById("authMsg");
       var form = document.getElementById("authForm");
 
+      var siteUser = document.getElementById("siteUser");
+      var userBtn = document.getElementById("userBtn");
+      var userImg = document.getElementById("userImg");
+      var userInitial = document.getElementById("userInitial");
+      var userMenu = document.getElementById("userMenu");
+      var accountModal = document.getElementById("accountModal");
+      var accountImg = document.getElementById("accountImg");
+      var accountName = document.getElementById("accountName");
+      var accountProducts = document.getElementById("accountProducts");
+      var accountMsg = document.getElementById("accountMsg");
+      var avatarFile = document.getElementById("avatarFile");
+      var avatarPick = document.getElementById("avatarPick");
+
+      function esc(v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
       function show(text, kind) { msg.textContent = text; msg.className = kind || ""; }
+
+      function showAuth() {
+        auth.classList.remove("hidden");
+        siteUser.classList.add("hidden");
+        accountModal.classList.add("hidden");
+      }
+
+      function setAvatar(imgEl, initialEl, data, name) {
+        if (data) {
+          imgEl.src = data;
+          imgEl.style.display = "block";
+          if (initialEl) initialEl.style.display = "none";
+        } else {
+          imgEl.removeAttribute("src");
+          imgEl.style.display = "none";
+          if (initialEl) {
+            initialEl.style.display = "block";
+            initialEl.textContent = String(name || "?").charAt(0).toUpperCase();
+          }
+        }
+      }
+
+      function renderProducts(product) {
+        if (!product) {
+          accountProducts.innerHTML = '<div class="product-name">No active product</div><div class="product-meta">Activate a key in the loader.</div>';
+          return;
+        }
+        var meta;
+        if (product.active) {
+          meta = product.expires
+            ? "Active until " + new Date(product.expires * 1000).toLocaleDateString()
+            : (product.days ? "Active · " + product.days + " days" : "Lifetime license");
+        } else {
+          meta = "Status: " + product.status;
+        }
+        accountProducts.innerHTML =
+          '<div class="product-name">' + esc(product.name) + '</div>' +
+          '<div class="product-meta' + (product.active ? " product-active" : "") + '">' + esc(meta) + '</div>' +
+          '<div class="product-meta">Key: ' + esc(product.keyId) + '</div>';
+      }
+
+      function renderProfile(p) {
+        nickName = p.nickname;
+        localStorage.setItem("303_nick", nickName);
+        auth.classList.add("hidden");
+        siteUser.classList.remove("hidden");
+        setAvatar(userImg, userInitial, p.avatar, nickName);
+        setAvatar(accountImg, null, p.avatar, nickName);
+        accountName.textContent = nickName;
+        renderProducts(p.product);
+      }
+
+      function loadProfile() {
+        if (!token) { showAuth(); return; }
+        fetch(API + "/api/profile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: token })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.ok) renderProfile(j);
+          else { token = ""; localStorage.removeItem("303_token"); showAuth(); }
+        }).catch(function () { showAuth(); });
+      }
 
       function setMode(next, keepMsg) {
         mode = next;
@@ -132,11 +259,12 @@
         }).then(function (res) {
           submit.disabled = false;
           if (res.json && res.json.ok) {
-            var name = res.json.nickname;
-            localStorage.setItem("303_nick", name);
+            token = res.json.token;
+            nickName = res.json.nickname;
+            localStorage.setItem("303_token", token);
+            localStorage.setItem("303_nick", nickName);
             form.reset();
-            setMode("login", true);
-            show("Logged in as " + name + ". Use this nickname and password in the loader.", "good");
+            loadProfile();
           } else {
             show((res.json && res.json.error) || "Something went wrong", "bad");
           }
@@ -146,11 +274,67 @@
         });
       });
 
-      var saved = localStorage.getItem("303_nick");
-      if (saved) show("Logged in as " + saved + ". Use this nickname and password in the loader.", "good");
+      userBtn.onclick = function (e) {
+        e.stopPropagation();
+        userMenu.classList.toggle("hidden");
+      };
+      document.addEventListener("click", function () { userMenu.classList.add("hidden"); });
+      document.getElementById("menuAccount").onclick = function () {
+        userMenu.classList.add("hidden");
+        accountModal.classList.remove("hidden");
+        loadProfile();
+      };
+      document.getElementById("menuLogout").onclick = function () {
+        token = "";
+        localStorage.removeItem("303_token");
+        localStorage.removeItem("303_nick");
+        location.reload();
+      };
+      document.getElementById("accountClose").onclick = function () { accountModal.classList.add("hidden"); };
+      accountModal.onclick = function (e) { if (e.target === accountModal) accountModal.classList.add("hidden"); };
+
+      avatarPick.onclick = function () { avatarFile.click(); };
+      avatarFile.onchange = function () {
+        var file = avatarFile.files && avatarFile.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            var canvas = document.createElement("canvas");
+            canvas.width = 128;
+            canvas.height = 128;
+            var ctx = canvas.getContext("2d");
+            var scale = Math.max(128 / img.width, 128 / img.height);
+            var w = img.width * scale;
+            var h = img.height * scale;
+            ctx.drawImage(img, (128 - w) / 2, (128 - h) / 2, w, h);
+            var data = canvas.toDataURL("image/png");
+            accountMsg.textContent = "Saving...";
+            fetch(API + "/api/avatar", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ token: token, avatar: data })
+            }).then(function (r) { return r.json(); }).then(function (j) {
+              if (j && j.ok) {
+                accountMsg.textContent = "Profile picture updated.";
+                setAvatar(userImg, userInitial, data, nickName);
+                setAvatar(accountImg, null, data, nickName);
+              } else {
+                accountMsg.textContent = (j && j.error) || "Could not update.";
+              }
+            }).catch(function () { accountMsg.textContent = "Could not reach the server."; });
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      setMode("login");
+      if (token) loadProfile(); else showAuth();
     })();
   </script>
-  <script src="config.js?v=26"></script>
+  <script src="config.js?v=27"></script>
   <script src="assets/app-v9.js"></script>
 </body>
 </html>
