@@ -70,6 +70,7 @@
     .product-status.soon{color:#a99ebb;border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.04)}
     .product-plus{display:grid;place-items:center;font-size:28px;color:#ff9acb;border-style:dashed;border-color:rgba(255,47,146,.35);background:rgba(22,18,29,.9)}
     .product-coming{cursor:default}
+    .product-more{margin-top:7px;font-size:9px;color:#a99ebb;letter-spacing:.04em}
     .product-hint{font-size:9px;color:#756b88;margin-top:8px;letter-spacing:.03em}
     .cheat-showcase{width:min(880px,92vw);margin:14px auto 0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,7,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
     .showcase-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
@@ -152,23 +153,18 @@
       <div class="loader-meta-row"><span style="display:inline-flex;align-items:center;gap:6px;align-self:center"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg>Cheat Status</span><b class="ok" id="loaderStatus">Undetected</b></div>
     </div>
 
-    <section class="product-showcase" aria-label="Active products">
+    <section class="product-showcase" aria-label="303 products">
       <div class="product-head">
-        <div class="product-head-title">Active products</div>
-        <div class="product-count">1 / 6</div>
+        <div class="product-head-title">303 products</div>
       </div>
       <div class="product-row">
         <button class="product-card" id="cs2Card" type="button" aria-expanded="false" aria-controls="cheatShowcase">
           <div class="product-art"><img src="assets/cheat-preview/cs2-internal.jpg" alt="CS2 Internal"></div>
           <div class="product-name">CS2 INTERNAL</div>
-          <span class="product-status">Active</span>
+          <span class="product-status">Available</span>
         </button>
-        <div class="product-card product-coming" aria-hidden="true">
-          <div class="product-art product-plus">+</div>
-          <div class="product-name">MORE PRODUCTS</div>
-          <span class="product-status soon">Soon</span>
-        </div>
       </div>
+      <div class="product-more">More coming soon...</div>
       <div class="product-hint">Click CS2 Internal to preview the menu and full feature list.</div>
     </section>
 
