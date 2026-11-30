@@ -52,6 +52,10 @@
     .product-meta.product-active{color:#5ee29a}
     .account-btn{width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#f0edf7;font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}
     .account-btn:hover{border-color:#ff2f92}
+    .buy-license{display:flex;align-items:center;justify-content:center;gap:7px;width:min(430px,90vw);margin:12px auto 0;padding:7px 14px;border:1px solid rgba(255,47,146,.35);border-radius:999px;background:rgba(255,47,146,.08);color:#f0edf7;font-size:11px;line-height:1.2;letter-spacing:.04em;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+    .buy-license:hover{background:rgba(255,47,146,.16);border-color:#ff2f92;transform:translateY(-1px)}
+    .buy-license b{color:#ff9acb;font-weight:700}
+    .buy-license svg{width:13px;height:13px;flex:0 0 auto}
     @keyframes authShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
     .auth-shake{animation:authShake .45s ease-in-out}
   </style>
@@ -88,6 +92,12 @@
     </a>
 
     <p class="file-note">303.exe &middot; Windows 10/11</p>
+
+    <a class="buy-license" href="https://discord.gg/VgUWgxAkTt" target="_blank" rel="noopener">
+      <span>To buy a cheat license, join our</span>
+      <b>Discord</b>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
 
     <div class="loader-meta" aria-label="Loader information">
       <div class="loader-meta-title" id="loaderName">303 Loader</div>
@@ -381,7 +391,7 @@
       if (token) loadProfile(); else showAuth();
     })();
   </script>
-  <script src="config.js?v=66"></script>
+  <script src="config.js?v=67"></script>
   <script src="assets/app-v9.js"></script>
 </body>
 </html>
