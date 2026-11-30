@@ -52,6 +52,8 @@
     .product-meta.product-active{color:#5ee29a}
     .account-btn{width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#f0edf7;font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}
     .account-btn:hover{border-color:#ff2f92}
+    @keyframes authShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+    .auth-shake{animation:authShake .45s ease-in-out}
   </style>
 </head>
 <body>
@@ -170,6 +172,8 @@
       var accountMsg = document.getElementById("accountMsg");
       var avatarFile = document.getElementById("avatarFile");
       var avatarPick = document.getElementById("avatarPick");
+      var downloadBtn = document.getElementById("downloadBtn");
+      var loggedIn = false;
 
       function esc(v) {
         return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
@@ -180,6 +184,7 @@
       function show(text, kind) { msg.textContent = text; msg.className = kind || ""; }
 
       function showAuth() {
+        loggedIn = false;
         auth.classList.remove("hidden");
         siteUser.classList.add("hidden");
         welcomeHero.classList.add("hidden");
@@ -228,6 +233,7 @@
         siteUser.classList.remove("hidden");
         welcomeHero.classList.remove("hidden");
         welcomeName.textContent = nickName;
+        loggedIn = true;
         setAvatar(userImg, userInitial, p.avatar, nickName);
         setAvatar(accountImg, null, p.avatar, nickName);
         accountName.textContent = nickName;
@@ -359,6 +365,17 @@
         };
         reader.readAsDataURL(file);
       };
+
+      downloadBtn.addEventListener("click", function (e) {
+        if (loggedIn) return;
+        e.preventDefault();
+        show("Create an account or log in to download.", "bad");
+        auth.classList.remove("auth-shake");
+        void auth.offsetWidth;
+        auth.classList.add("auth-shake");
+        auth.scrollIntoView({ behavior: "smooth", block: "center" });
+        nick.focus();
+      });
 
       setMode("login");
       if (token) loadProfile(); else showAuth();
