@@ -10,7 +10,7 @@
   <meta name="referrer" content="no-referrer">
   <title>303 Loader</title>
   <link rel="icon" href="assets/logo-mark.png">
-  <link rel="stylesheet" href="assets/style-v9.css">
+  <link rel="stylesheet" href="assets/style-v10.css">
   <style>
     .auth{width:min(330px,86vw);margin:26px auto 0;padding:16px;border:1px solid rgba(255,47,146,.28);border-radius:14px;background:rgba(10,8,15,.72);backdrop-filter:blur(10px);text-align:left}
     .auth-tabs{display:flex;gap:8px;margin-bottom:12px}
@@ -62,14 +62,14 @@
 
     <section class="auth" id="auth" aria-label="Account">
       <div class="auth-tabs">
-        <button type="button" id="authTabLogin" class="active">Sign in</button>
+        <button type="button" id="authTabLogin" class="active">Log in</button>
         <button type="button" id="authTabRegister">Create account</button>
       </div>
       <form id="authForm" autocomplete="on">
         <input id="authNick" name="nickname" placeholder="Nickname" maxlength="20" autocomplete="username" required>
         <input id="authPass" name="password" type="password" placeholder="Password" maxlength="64" autocomplete="current-password" required>
         <input id="authPass2" name="password2" type="password" placeholder="Repeat password" maxlength="64" autocomplete="new-password" class="hidden">
-        <button type="submit" id="authSubmit">SIGN IN</button>
+        <button type="submit" id="authSubmit">LOG IN</button>
       </form>
       <div id="authMsg" role="status"></div>
     </section>
@@ -104,7 +104,7 @@
         document.getElementById("authTabLogin").classList.toggle("active", next === "login");
         document.getElementById("authTabRegister").classList.toggle("active", next === "register");
         pass2.classList.toggle("hidden", next !== "register");
-        submit.textContent = next === "login" ? "SIGN IN" : "CREATE ACCOUNT";
+        submit.textContent = next === "login" ? "LOG IN" : "CREATE ACCOUNT";
         pass.setAttribute("autocomplete", next === "login" ? "current-password" : "new-password");
         if (!keepMsg) show("", "");
       }
@@ -121,7 +121,7 @@
         if (mode === "register" && p !== pass2.value) { show("Passwords do not match", "bad"); return; }
 
         submit.disabled = true;
-        show(mode === "login" ? "Signing in..." : "Creating account...", "");
+        show(mode === "login" ? "Logging in..." : "Creating account...", "");
 
         fetch(API + (mode === "login" ? "/api/login" : "/api/register"), {
           method: "POST",
@@ -136,7 +136,7 @@
             localStorage.setItem("303_nick", name);
             form.reset();
             setMode("login", true);
-            show("Signed in as " + name + ". Use this nickname and password in the loader.", "good");
+            show("Logged in as " + name + ". Use this nickname and password in the loader.", "good");
           } else {
             show((res.json && res.json.error) || "Something went wrong", "bad");
           }
@@ -147,7 +147,7 @@
       });
 
       var saved = localStorage.getItem("303_nick");
-      if (saved) show("Signed in as " + saved + ". Use this nickname and password in the loader.", "good");
+      if (saved) show("Logged in as " + saved + ". Use this nickname and password in the loader.", "good");
     })();
   </script>
   <script src="config.js?v=26"></script>
