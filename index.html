@@ -56,6 +56,31 @@
     .buy-license:hover{background:rgba(255,47,146,.16);border-color:#ff2f92;transform:translateY(-1px)}
     .buy-license b{color:#ff9acb;font-weight:700}
     .buy-license svg{width:13px;height:13px;flex:0 0 auto}
+    .cheat-showcase{width:min(880px,92vw);margin:20px auto 0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,7,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
+    .showcase-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .showcase-id{display:flex;align-items:center;gap:9px;min-width:0}
+    .showcase-id img{width:34px;height:34px;border-radius:8px;object-fit:contain;background:rgba(255,47,146,.08);border:1px solid rgba(255,47,146,.28);padding:4px}
+    .showcase-name{font-size:13px;font-weight:700;letter-spacing:.08em;color:#fff}
+    .showcase-sub{font-size:9.5px;color:#756b88;letter-spacing:.08em;margin-top:2px}
+    .showcase-tag{font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#ff9acb;border:1px solid rgba(255,47,146,.4);background:rgba(255,47,146,.08);padding:4px 8px;border-radius:999px;white-space:nowrap}
+    .showcase-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;align-items:start}
+    .preview-card{min-width:0}
+    .preview-frame{position:relative;border:1px solid rgba(255,47,146,.26);border-radius:10px;overflow:hidden;background:#000}
+    .preview-frame img{width:100%;height:auto;display:block}
+    .preview-badge{position:absolute;left:7px;top:7px;font-size:8px;font-weight:700;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.68);border:1px solid rgba(255,47,146,.45);border-radius:4px;padding:3px 6px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+    .preview-tabs{display:flex;gap:4px;margin-top:6px}
+    .preview-tabs button{flex:1;min-width:0;padding:6px 3px;border:1px solid rgba(255,255,255,.1);border-radius:6px;background:rgba(255,255,255,.03);color:#a99ebb;font:inherit;font-size:9px;letter-spacing:.05em;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
+    .preview-tabs button:hover{border-color:rgba(255,47,146,.45);color:#fff}
+    .preview-tabs button.active{border-color:#ff2f92;background:rgba(255,47,146,.14);color:#fff}
+    .preview-note{margin-top:5px;text-align:center;font-size:8.5px;letter-spacing:.06em;color:#756b88}
+    .feature-card{min-width:0;padding:1px 0}
+    .feature-title{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f4f0fb;margin-bottom:5px}
+    .feature-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+    .feature-list li{display:flex;align-items:flex-start;gap:7px;padding:3.5px 0;border-bottom:1px solid rgba(255,255,255,.045);font-size:10px;line-height:1.35}
+    .feature-list li:last-child{border-bottom:0}
+    .feature-list b{min-width:62px;color:#ff9acb;font-weight:700;letter-spacing:.03em}
+    .feature-list span{color:#a99ebb}
+    @media (max-width:720px){.cheat-showcase{margin-top:16px;padding:10px}.showcase-sub{display:none}.showcase-grid{grid-template-columns:1fr}.preview-tabs button{font-size:8.5px}.feature-list li{font-size:9.5px}.feature-list b{min-width:58px}}
     @keyframes authShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
     .auth-shake{animation:authShake .45s ease-in-out}
   </style>
@@ -105,6 +130,46 @@
       <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.39.0</b></div>
       <div class="loader-meta-row"><span style="display:inline-flex;align-items:center;gap:6px;align-self:center"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg>Cheat Status</span><b class="ok" id="loaderStatus">Undetected</b></div>
     </div>
+
+    <section class="cheat-showcase" aria-label="303 cheat preview and features">
+      <div class="showcase-head">
+        <div class="showcase-id">
+          <img src="assets/logo-mark.png" alt="303">
+          <div>
+            <div class="showcase-name">303 Cheat</div>
+            <div class="showcase-sub">In-game menu preview &middot; feature list</div>
+          </div>
+        </div>
+        <span class="showcase-tag">PREVIEW</span>
+      </div>
+      <div class="showcase-grid">
+        <div class="preview-card">
+          <div class="preview-frame">
+            <img id="previewShot" src="assets/cheat-preview/menu-visuals.jpg" alt="303 cheat Visuals menu preview" width="1280" height="1024" loading="lazy">
+            <span class="preview-badge">1:1 IN-GAME MENU</span>
+          </div>
+          <div class="preview-tabs" role="tablist" aria-label="Preview screens">
+            <button type="button" class="active" data-preview="assets/cheat-preview/menu-visuals.jpg" data-alt="303 cheat Visuals menu preview" role="tab" aria-selected="true">Visuals</button>
+            <button type="button" data-preview="assets/cheat-preview/menu-movement.jpg" data-alt="303 cheat Movement menu preview" role="tab" aria-selected="false">Movement</button>
+            <button type="button" data-preview="assets/cheat-preview/esp.jpg" data-alt="303 cheat ESP preview" role="tab" aria-selected="false">ESP</button>
+            <button type="button" data-preview="assets/cheat-preview/gameplay.jpg" data-alt="303 cheat gameplay preview" role="tab" aria-selected="false">Gameplay</button>
+          </div>
+          <div class="preview-note">Static preview &mdash; nothing here affects the game.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Cheat features</div>
+          <ul class="feature-list">
+            <li><b>Aimbot</b><span>FOV, smoothing, humanize, hitbox selection, prediction, visible check, triggerbot, RCS</span></li>
+            <li><b>Rage bot</b><span>Auto fire, hitboxes, multipoints, auto scope</span></li>
+            <li><b>Visuals</b><span>ESP, chams, world ESP, removals, hitmarker, third person, FOV/scope</span></li>
+            <li><b>Movement</b><span>Bunnyhop, jump bug, fast stop, auto strafer, fast ladder, leg movement, speed meter</span></li>
+            <li><b>Skins</b><span>Weapons, knives, gloves, agents, music kits, cases, inventory</span></li>
+            <li><b>Player</b><span>Custom characters, profiles, avatars</span></li>
+            <li><b>Utility</b><span>Configs, per-weapon profiles, buy bot, auto accept</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
     <section class="auth" id="auth" aria-label="Account">
       <div class="auth-tabs">
@@ -389,6 +454,28 @@
 
       setMode("login");
       if (token) loadProfile(); else showAuth();
+    })();
+  </script>
+  <script>
+    (function () {
+      var shot = document.getElementById("previewShot");
+      if (!shot) return;
+      var tabs = document.querySelectorAll(".preview-tabs button");
+      for (var i = 0; i < tabs.length; i++) {
+        tabs[i].addEventListener("click", function () {
+          for (var j = 0; j < tabs.length; j++) {
+            tabs[j].classList.remove("active");
+            tabs[j].setAttribute("aria-selected", "false");
+          }
+          this.classList.add("active");
+          this.setAttribute("aria-selected", "true");
+          var src = this.getAttribute("data-preview");
+          if (src) {
+            shot.src = src;
+            shot.alt = this.getAttribute("data-alt") || "303 cheat preview";
+          }
+        });
+      }
     })();
   </script>
   <script src="config.js?v=67"></script>
