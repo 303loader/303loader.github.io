@@ -56,7 +56,22 @@
     .buy-license:hover{background:rgba(255,47,146,.16);border-color:#ff2f92;transform:translateY(-1px)}
     .buy-license b{color:#ff9acb;font-weight:700}
     .buy-license svg{width:13px;height:13px;flex:0 0 auto}
-    .cheat-showcase{width:min(880px,92vw);margin:20px auto 0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,7,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
+    .product-showcase{width:min(880px,92vw);margin:18px auto 0;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,7,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
+    .product-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .product-head-title{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f4f0fb}
+    .product-count{font-size:9px;font-weight:600;letter-spacing:.08em;color:#e7b9d6;border:1px solid rgba(255,47,146,.35);background:rgba(255,47,146,.1);padding:2px 7px;border-radius:4px}
+    .product-row{display:flex;gap:14px;align-items:flex-start}
+    .product-card{width:140px;flex:0 0 140px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer}
+    .product-art{width:140px;height:172px;border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;background:#08070c;position:relative;transition:border-color .18s,box-shadow .18s}
+    .product-art img{width:100%;height:100%;object-fit:fill;display:block}
+    .product-card:hover .product-art,.product-card.selected .product-art{border-color:#ff2f92;box-shadow:0 0 20px rgba(255,47,146,.32)}
+    .product-name{font-size:10px;font-weight:700;letter-spacing:.08em;color:#f4f0fb;margin-top:5px}
+    .product-status{display:inline-block;margin-top:2px;font-size:8px;font-weight:700;letter-spacing:.1em;color:#5ee29a;border:1px solid rgba(94,226,154,.4);background:rgba(94,226,154,.08);padding:1px 7px;border-radius:4px}
+    .product-status.soon{color:#a99ebb;border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.04)}
+    .product-plus{display:grid;place-items:center;font-size:28px;color:#ff9acb;border-style:dashed;border-color:rgba(255,47,146,.35);background:rgba(22,18,29,.9)}
+    .product-coming{cursor:default}
+    .product-hint{font-size:9px;color:#756b88;margin-top:8px;letter-spacing:.03em}
+    .cheat-showcase{width:min(880px,92vw);margin:14px auto 0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,7,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
     .showcase-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
     .showcase-id{display:flex;align-items:center;gap:9px;min-width:0}
     .showcase-id img{width:34px;height:34px;border-radius:8px;object-fit:contain;background:rgba(255,47,146,.08);border:1px solid rgba(255,47,146,.28);padding:4px}
@@ -68,19 +83,25 @@
     .preview-frame{position:relative;border:1px solid rgba(255,47,146,.26);border-radius:10px;overflow:hidden;background:#000}
     .preview-frame img{width:100%;height:auto;display:block}
     .preview-badge{position:absolute;left:7px;top:7px;font-size:8px;font-weight:700;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.68);border:1px solid rgba(255,47,146,.45);border-radius:4px;padding:3px 6px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-    .preview-tabs{display:flex;gap:4px;margin-top:6px}
-    .preview-tabs button{flex:1;min-width:0;padding:6px 3px;border:1px solid rgba(255,255,255,.1);border-radius:6px;background:rgba(255,255,255,.03);color:#a99ebb;font:inherit;font-size:9px;letter-spacing:.05em;cursor:pointer;transition:border-color .18s,color .18s,background .18s}
-    .preview-tabs button:hover{border-color:rgba(255,47,146,.45);color:#fff}
-    .preview-tabs button.active{border-color:#ff2f92;background:rgba(255,47,146,.14);color:#fff}
+    .preview-arrow{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.62);color:#fff;font:400 20px/1 "Segoe UI",sans-serif;display:grid;place-items:center;cursor:pointer;z-index:2;transition:background .18s,border-color .18s}
+    .preview-arrow:hover{background:rgba(255,47,146,.28);border-color:#ff2f92}
+    .preview-arrow.prev{left:8px}
+    .preview-arrow.next{right:8px}
     .preview-note{margin-top:5px;text-align:center;font-size:8.5px;letter-spacing:.06em;color:#756b88}
     .feature-card{min-width:0;padding:1px 0}
     .feature-title{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f4f0fb;margin-bottom:5px}
-    .feature-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
-    .feature-list li{display:flex;align-items:flex-start;gap:7px;padding:3.5px 0;border-bottom:1px solid rgba(255,255,255,.045);font-size:10px;line-height:1.35}
-    .feature-list li:last-child{border-bottom:0}
-    .feature-list b{min-width:62px;color:#ff9acb;font-weight:700;letter-spacing:.03em}
-    .feature-list span{color:#a99ebb}
-    @media (max-width:720px){.cheat-showcase{margin-top:16px;padding:10px}.showcase-sub{display:none}.showcase-grid{grid-template-columns:1fr}.preview-tabs button{font-size:8.5px}.feature-list li{font-size:9.5px}.feature-list b{min-width:58px}}
+    .feature-tree{display:grid;gap:4px}
+    .ftab{border:1px solid rgba(255,255,255,.07);border-radius:7px;background:rgba(255,255,255,.015);overflow:hidden}
+    .ftab summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#f4f0fb;cursor:pointer;user-select:none}
+    .ftab summary::-webkit-details-marker{display:none}
+    .ftab summary::after{content:"+";color:#ff2f92;font-size:13px;font-weight:700}
+    .ftab[open] summary::after{content:"−"}
+    .ftab[open]{border-color:rgba(255,47,146,.28);background:rgba(255,47,146,.04)}
+    .ftab-body{padding:0 9px 8px}
+    .fsection{margin-top:6px}
+    .fsection-name{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ff9acb;margin-bottom:1px}
+    .fopts{font-size:9px;line-height:1.5;color:#a99ebb}
+    @media (max-width:720px){.product-showcase,.cheat-showcase{margin-top:14px;padding:10px}.showcase-sub{display:none}.showcase-grid{grid-template-columns:1fr}.product-row{gap:10px}.product-card{width:128px;flex-basis:128px}.product-art{width:128px;height:157px}.ftab summary{font-size:10.5px;padding:6px 8px}.fopts{font-size:8.5px}}
     @keyframes authShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
     .auth-shake{animation:authShake .45s ease-in-out}
   </style>
@@ -131,13 +152,33 @@
       <div class="loader-meta-row"><span style="display:inline-flex;align-items:center;gap:6px;align-self:center"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg>Cheat Status</span><b class="ok" id="loaderStatus">Undetected</b></div>
     </div>
 
-    <section class="cheat-showcase" aria-label="303 cheat preview and features">
+    <section class="product-showcase" aria-label="Active products">
+      <div class="product-head">
+        <div class="product-head-title">Active products</div>
+        <div class="product-count">1 / 6</div>
+      </div>
+      <div class="product-row">
+        <button class="product-card" id="cs2Card" type="button" aria-expanded="false" aria-controls="cheatShowcase">
+          <div class="product-art"><img src="assets/cheat-preview/cs2-internal.jpg" alt="CS2 Internal"></div>
+          <div class="product-name">CS2 INTERNAL</div>
+          <span class="product-status">Active</span>
+        </button>
+        <div class="product-card product-coming" aria-hidden="true">
+          <div class="product-art product-plus">+</div>
+          <div class="product-name">MORE PRODUCTS</div>
+          <span class="product-status soon">Soon</span>
+        </div>
+      </div>
+      <div class="product-hint">Click CS2 Internal to preview the menu and full feature list.</div>
+    </section>
+
+    <section class="cheat-showcase hidden" id="cheatShowcase" aria-label="CS2 Internal preview and features">
       <div class="showcase-head">
         <div class="showcase-id">
           <img src="assets/logo-mark.png" alt="303">
           <div>
             <div class="showcase-name">303 Cheat</div>
-            <div class="showcase-sub">In-game menu preview &middot; feature list</div>
+            <div class="showcase-sub">In-game menu preview &middot; full feature list</div>
           </div>
         </div>
         <span class="showcase-tag">PREVIEW</span>
@@ -146,27 +187,90 @@
         <div class="preview-card">
           <div class="preview-frame">
             <img id="previewShot" src="assets/cheat-preview/menu-visuals.jpg" alt="303 cheat Visuals menu preview" width="1280" height="1024" loading="lazy">
+            <button class="preview-arrow prev" id="previewPrev" type="button" aria-label="Previous picture">&#8249;</button>
+            <button class="preview-arrow next" id="previewNext" type="button" aria-label="Next picture">&#8250;</button>
             <span class="preview-badge">1:1 IN-GAME MENU</span>
-          </div>
-          <div class="preview-tabs" role="tablist" aria-label="Preview screens">
-            <button type="button" class="active" data-preview="assets/cheat-preview/menu-visuals.jpg" data-alt="303 cheat Visuals menu preview" role="tab" aria-selected="true">Visuals</button>
-            <button type="button" data-preview="assets/cheat-preview/menu-movement.jpg" data-alt="303 cheat Movement menu preview" role="tab" aria-selected="false">Movement</button>
-            <button type="button" data-preview="assets/cheat-preview/esp.jpg" data-alt="303 cheat ESP preview" role="tab" aria-selected="false">ESP</button>
-            <button type="button" data-preview="assets/cheat-preview/gameplay.jpg" data-alt="303 cheat gameplay preview" role="tab" aria-selected="false">Gameplay</button>
           </div>
           <div class="preview-note">Static preview &mdash; nothing here affects the game.</div>
         </div>
         <div class="feature-card">
-          <div class="feature-title">Cheat features</div>
-          <ul class="feature-list">
-            <li><b>Aimbot</b><span>FOV, smoothing, humanize, hitbox selection, prediction, visible check, triggerbot, RCS</span></li>
-            <li><b>Rage bot</b><span>Auto fire, hitboxes, multipoints, auto scope</span></li>
-            <li><b>Visuals</b><span>ESP, chams, world ESP, removals, hitmarker, hit sound, third person, FOV/scope, tracers</span></li>
-            <li><b>Movement</b><span>Bunnyhop, jump bug, fast stop, auto strafer, fast ladder, leg movement, speed meter</span></li>
-            <li><b>Skins</b><span>Weapons, knives, gloves, agents, music kits, cases, inventory, stickers, charms</span></li>
-            <li><b>Player</b><span>Custom characters, profiles, avatars</span></li>
-            <li><b>Utility</b><span>Configs, per-weapon profiles, buy bot, auto accept, randomizer</span></li>
-          </ul>
+          <div class="feature-title">Features</div>
+          <div class="feature-tree">
+            <details class="ftab">
+              <summary>Skins</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Cases</div><div class="fopts">Case opening &middot; odds &middot; custom odds &middot; random float &middot; random seed &middot; StatTrak &middot; with keys &middot; next drop &middot; contents &middot; drop preview</div></div>
+                <div class="fsection"><div class="fsection-name">Add items</div><div class="fopts">Weapons &middot; knives &middot; gloves &middot; agents &middot; music kits &middot; stickers &middot; charms &middot; graffiti &middot; StatTrak &middot; souvenir</div></div>
+                <div class="fsection"><div class="fsection-name">Inventory</div><div class="fopts">Search &middot; filters &middot; equip &middot; unequip &middot; remove &middot; clear inventory</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Legit Bot</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Aimbot</div><div class="fopts">Enable &middot; hold key &middot; FOV mode &middot; FOV amount &middot; hitbox selection &middot; manual / automatic &middot; visible check &middot; prediction &middot; humanize &middot; FOV circle</div></div>
+                <div class="fsection"><div class="fsection-name">Weapon profiles</div><div class="fopts">Per-weapon aimbot profiles &middot; OTHER fallback</div></div>
+                <div class="fsection"><div class="fsection-name">Triggerbot</div><div class="fopts">Enable &middot; always on &middot; delay</div></div>
+                <div class="fsection"><div class="fsection-name">Recoil control</div><div class="fopts">Enable RCS &middot; dynamic mag curve</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Rage</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Main</div><div class="fopts">Enable &middot; Zeusbot &middot; knifebot &middot; show aimpoints &middot; silent aim &middot; automatic fire &middot; aim through walls &middot; double precision &middot; prepare revolver</div></div>
+                <div class="fsection"><div class="fsection-name">Selection</div><div class="fopts">Target mode &middot; hitboxes &middot; multipoints &middot; force body aim &middot; strict hitchance &middot; automatic scope</div></div>
+                <div class="fsection"><div class="fsection-name">Other</div><div class="fopts">History &middot; extended backtrack &middot; extrapolation &middot; delay shot &middot; remove recoil &middot; duck peek assist</div></div>
+                <div class="fsection"><div class="fsection-name">Anti-Aim</div><div class="fopts">Enable &middot; at targets &middot; pitch &middot; yaw &middot; auto correction &middot; spinbot</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Visuals</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">ESP</div><div class="fopts">Enable &middot; boxes &middot; skeleton &middot; tracers &middot; off-screen arrows &middot; health &middot; HP number &middot; distance &middot; look direction &middot; names &middot; armor &middot; flags &middot; weapon &middot; teammates &middot; flashed / scoped labels &middot; colours</div></div>
+                <div class="fsection"><div class="fsection-name">World ESP</div><div class="fopts">Bomb ESP &middot; gun ESP &middot; grenade ESP</div></div>
+                <div class="fsection"><div class="fsection-name">Removals</div><div class="fopts">No flash &middot; no smoke &middot; scope remove</div></div>
+                <div class="fsection"><div class="fsection-name">Player chams</div><div class="fopts">Enable chams &middot; change visible &middot; local player chams &middot; gun chams &middot; viewmodel chams &middot; viewmodel gun chams</div></div>
+                <div class="fsection"><div class="fsection-name">Hit feedback</div><div class="fopts">Hitmarker &middot; 3D hitmarker &middot; damage numbers &middot; hit sound &middot; bullet tracers &middot; bullet colour</div></div>
+                <div class="fsection"><div class="fsection-name">Player extras</div><div class="fopts">Kill sparks &middot; kill animation &middot; 2D kill animation</div></div>
+                <div class="fsection"><div class="fsection-name">Player</div><div class="fopts">Custom characters &middot; enable custom model &middot; custom model path &middot; model preview</div></div>
+                <div class="fsection"><div class="fsection-name">World</div><div class="fopts">World enable &middot; weather &middot; model wetness &middot; bloom &middot; gamma &middot; depth of field &middot; exposure &middot; removals &middot; 3D skybox &middot; 2D skybox &middot; lighting</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Movement</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Advanced movement</div><div class="fopts">Bunnyhop &middot; jump bug &middot; fast stop &middot; auto strafer &middot; fast ladder &middot; leg movement</div></div>
+                <div class="fsection"><div class="fsection-name">Speed meter</div><div class="fopts">Show speed</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Misc</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Game extras</div><div class="fopts">Auto accept &middot; wallbang indicator &middot; circle / square &middot; sniper crosshair &middot; kill say</div></div>
+                <div class="fsection"><div class="fsection-name">FOV changer</div><div class="fopts">Enable &middot; FOV amount &middot; hotkey</div></div>
+                <div class="fsection"><div class="fsection-name">Third person</div><div class="fopts">Enable &middot; hotkey &middot; distance &middot; side &middot; height</div></div>
+                <div class="fsection"><div class="fsection-name">Hand position</div><div class="fopts">Enable &middot; X / Y / Z offsets</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Configs</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Save config</div><div class="fopts">Config name &middot; save current settings</div></div>
+                <div class="fsection"><div class="fsection-name">Custom config</div><div class="fopts">Custom name &middot; save &middot; load</div></div>
+                <div class="fsection"><div class="fsection-name">On inject</div><div class="fopts">Auto-load selected config</div></div>
+                <div class="fsection"><div class="fsection-name">My configs</div><div class="fopts">Load &middot; overwrite &middot; delete</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Settings</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Menu</div><div class="fopts">Menu animation &middot; show profile &middot; watermark / FPS &middot; menu colour &middot; RGB cycle &middot; animated background &middot; tabs layout &middot; tabs position</div></div>
+                <div class="fsection"><div class="fsection-name">Visual FX &amp; sounds</div><div class="fopts">Click sounds &middot; volume</div></div>
+                <div class="fsection"><div class="fsection-name">Streamproof</div><div class="fopts">Streamproof ESP</div></div>
+                <div class="fsection"><div class="fsection-name">Size</div><div class="fopts">Menu scale &middot; menu size</div></div>
+                <div class="fsection"><div class="fsection-name">Data</div><div class="fopts">Open data folder</div></div>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -459,20 +563,49 @@
   <script>
     (function () {
       var shot = document.getElementById("previewShot");
-      if (!shot) return;
-      var tabs = document.querySelectorAll(".preview-tabs button");
-      for (var i = 0; i < tabs.length; i++) {
-        tabs[i].addEventListener("click", function () {
-          for (var j = 0; j < tabs.length; j++) {
-            tabs[j].classList.remove("active");
-            tabs[j].setAttribute("aria-selected", "false");
-          }
-          this.classList.add("active");
-          this.setAttribute("aria-selected", "true");
-          var src = this.getAttribute("data-preview");
-          if (src) {
-            shot.src = src;
-            shot.alt = this.getAttribute("data-alt") || "303 cheat preview";
+      var prev = document.getElementById("previewPrev");
+      var next = document.getElementById("previewNext");
+      var card = document.getElementById("cs2Card");
+      var panel = document.getElementById("cheatShowcase");
+      if (!shot || !prev || !next) return;
+
+      var shots = [
+        { src: "assets/cheat-preview/menu-visuals.jpg", alt: "303 cheat Visuals menu preview" },
+        { src: "assets/cheat-preview/menu-movement.jpg", alt: "303 cheat Movement menu preview" },
+        { src: "assets/cheat-preview/esp.jpg", alt: "303 cheat ESP preview" },
+        { src: "assets/cheat-preview/gameplay.jpg", alt: "303 cheat gameplay preview" }
+      ];
+      var index = 0;
+
+      function show(i) {
+        index = (i + shots.length) % shots.length;
+        shot.src = shots[index].src;
+        shot.alt = shots[index].alt;
+      }
+
+      prev.addEventListener("click", function () { show(index - 1); });
+      next.addEventListener("click", function () { show(index + 1); });
+
+      document.addEventListener("keydown", function (e) {
+        if (!panel || panel.classList.contains("hidden")) return;
+        if (e.key === "ArrowLeft") show(index - 1);
+        else if (e.key === "ArrowRight") show(index + 1);
+      });
+
+      if (card && panel) {
+        card.addEventListener("click", function () {
+          var open = !panel.classList.contains("hidden");
+          if (open) {
+            panel.classList.add("hidden");
+            card.classList.remove("selected");
+            card.setAttribute("aria-expanded", "false");
+          } else {
+            panel.classList.remove("hidden");
+            card.classList.add("selected");
+            card.setAttribute("aria-expanded", "true");
+            window.setTimeout(function () {
+              panel.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 30);
           }
         });
       }
