@@ -56,14 +56,19 @@
     .buy-license:hover{background:rgba(255,47,146,.16);border-color:#ff2f92;transform:translateY(-1px)}
     .buy-license b{color:#ff9acb;font-weight:700}
     .buy-license svg{width:13px;height:13px;flex:0 0 auto}
-    .product-showcase{width:min(880px,92vw);margin:18px auto 0;padding:10px 12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,7,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
+    .product-showcase{width:min(880px,92vw);margin:18px auto 0;padding:0;background:transparent;border:0;text-align:left}
     .product-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
     .product-head-title{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f4f0fb}
     .product-row{display:flex;gap:14px;align-items:flex-start}
-    .product-card{width:140px;flex:0 0 140px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer}
-    .product-art{width:140px;height:172px;border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;background:#08070c;position:relative;transition:border-color .18s,box-shadow .18s}
-    .product-art img{width:100%;height:100%;object-fit:fill;display:block}
-    .product-card:hover .product-art,.product-card.selected .product-art{border-color:#ff2f92;box-shadow:0 0 20px rgba(255,47,146,.32)}
+    .product-card{width:140px;flex:0 0 140px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+    .product-card:hover,.product-card:focus-visible{transform:translateY(-5px)}
+    .product-card:focus-visible{outline:1px solid rgba(255,47,146,.6);outline-offset:4px}
+    .product-art{width:140px;height:172px;border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;background:#08070c;position:relative;transition:border-color .22s,box-shadow .22s}
+    .product-art::after{content:"";position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);transition:transform .65s ease;pointer-events:none}
+    .product-card:hover .product-art::after{transform:translateX(120%)}
+    .product-art img{width:100%;height:100%;object-fit:fill;display:block;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+    .product-card:hover .product-art img{transform:scale(1.05)}
+    .product-card:hover .product-art,.product-card.selected .product-art{border-color:#ff2f92;box-shadow:0 0 24px rgba(255,47,146,.38)}
     .product-name{font-size:10px;font-weight:700;letter-spacing:.08em;color:#f4f0fb;margin-top:5px}
     .product-status{display:inline-block;margin-top:2px;font-size:8px;font-weight:700;letter-spacing:.1em;color:#5ee29a;border:1px solid rgba(94,226,154,.4);background:rgba(94,226,154,.08);padding:1px 7px;border-radius:4px}
     .product-more{margin-top:7px;font-size:9px;color:#a99ebb;letter-spacing:.04em}
@@ -84,7 +89,6 @@
     .preview-arrow:hover{background:rgba(255,47,146,.28);border-color:#ff2f92}
     .preview-arrow.prev{left:8px}
     .preview-arrow.next{right:8px}
-    .preview-note{margin-top:5px;text-align:center;font-size:8.5px;letter-spacing:.06em;color:#756b88}
     .feature-card{min-width:0;padding:1px 0}
     .feature-title{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f4f0fb;margin-bottom:5px}
     .feature-tree{display:grid;gap:4px}
@@ -98,7 +102,7 @@
     .fsection{margin-top:6px}
     .fsection-name{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ff9acb;margin-bottom:1px}
     .fopts{font-size:9px;line-height:1.5;color:#a99ebb}
-    @media (max-width:720px){.product-showcase,.cheat-showcase{margin-top:14px;padding:10px}.showcase-sub{display:none}.showcase-grid{grid-template-columns:1fr}.product-row{gap:10px}.product-card{width:128px;flex-basis:128px}.product-art{width:128px;height:157px}.ftab summary{font-size:10.5px;padding:6px 8px}.fopts{font-size:8.5px}}
+    @media (max-width:720px){.product-showcase{margin-top:14px}.cheat-showcase{margin-top:14px;padding:10px}.showcase-sub{display:none}.showcase-grid{grid-template-columns:1fr}.product-row{gap:10px}.product-card{width:128px;flex-basis:128px}.product-art{width:128px;height:157px}.ftab summary{font-size:10.5px;padding:6px 8px}.fopts{font-size:8.5px}}
     @keyframes authShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
     .auth-shake{animation:authShake .45s ease-in-out}
   </style>
@@ -181,9 +185,8 @@
             <img id="previewShot" src="assets/cheat-preview/menu-visuals.jpg" alt="303 cheat Visuals menu preview" width="1280" height="1024" loading="lazy">
             <button class="preview-arrow prev" id="previewPrev" type="button" aria-label="Previous picture">&#8249;</button>
             <button class="preview-arrow next" id="previewNext" type="button" aria-label="Next picture">&#8250;</button>
-            <span class="preview-badge">1:1 IN-GAME MENU</span>
+            <span class="preview-badge">GAMEPLAY PICTURES</span>
           </div>
-          <div class="preview-note">Static preview &mdash; nothing here affects the game.</div>
         </div>
         <div class="feature-card">
           <div class="feature-title">Features</div>
