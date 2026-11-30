@@ -25,8 +25,14 @@
     #authMsg.good{color:#5ee29a}
     .hidden{display:none!important}
     .site-user{position:fixed;top:18px;right:18px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
-    .user-row{display:flex;align-items:center;gap:10px}
-    .site-welcome{color:#f0edf7;font-size:13px;font-weight:600;letter-spacing:.02em;text-shadow:0 0 14px rgba(255,47,146,.35);white-space:nowrap}
+    .welcome-hero{margin:4px auto 20px;text-align:center;animation:welcomeIn .9s cubic-bezier(.22,1,.36,1) both}
+    .welcome-kicker{font-size:10px;letter-spacing:.42em;color:#a79db8;text-transform:uppercase;margin-bottom:8px;animation:welcomeGlow 3.5s ease-in-out infinite}
+    .welcome-name{margin:0;font-size:clamp(26px,5.6vw,42px);letter-spacing:.03em;font-weight:700;background:linear-gradient(90deg,#ff2f92,#ff9acb,#ff2f92);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:welcomeShimmer 4s linear infinite;filter:drop-shadow(0 0 18px rgba(255,47,146,.35))}
+    .welcome-line{width:130px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#ff2f92,transparent);animation:welcomeLine 3s ease-in-out infinite}
+    @keyframes welcomeIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+    @keyframes welcomeShimmer{to{background-position:200% 0}}
+    @keyframes welcomeLine{0%,100%{opacity:.35;transform:scaleX(.6)}50%{opacity:1;transform:scaleX(1)}}
+    @keyframes welcomeGlow{0%,100%{opacity:.5}50%{opacity:1}}
     .user-btn{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,47,146,.55);background:#1a1220;cursor:pointer;padding:0;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;font-family:inherit}
     .user-btn img{width:100%;height:100%;object-fit:cover;display:none}
     .user-menu{background:#12101a;border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;min-width:150px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
@@ -68,7 +74,13 @@
 
     <h1>303 <span>LOADER</span></h1>
 
-    <a class="download" id="downloadBtn" href="download/303.exe?v=2.1.0" download>
+    <section class="welcome-hero hidden" id="welcomeHero" aria-live="polite">
+      <div class="welcome-kicker">303 Account</div>
+      <h2 class="welcome-name">Welcome <span id="welcomeName"></span></h2>
+      <div class="welcome-line"></div>
+    </section>
+
+    <a class="download" id="downloadBtn" href="download/303.exe?v=2.2.0" download>
       <span>DOWNLOAD</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -77,8 +89,8 @@
 
     <div class="loader-meta" aria-label="Loader information">
       <div class="loader-meta-title" id="loaderName">303 Loader</div>
-      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-11-30 17:02</b></div>
-      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.1.0</b></div>
+      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-11-30 17:29</b></div>
+      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.2.0</b></div>
       <div class="loader-meta-row"><span style="display:inline-flex;align-items:center;gap:6px;align-self:center"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg>Cheat Status</span><b class="ok" id="loaderStatus">Undetected</b></div>
     </div>
 
@@ -104,10 +116,7 @@
   </main>
 
   <div class="site-user hidden" id="siteUser">
-    <div class="user-row">
-      <span class="site-welcome" id="siteWelcome"></span>
-      <button class="user-btn" id="userBtn" type="button" aria-label="Account"><img id="userImg" alt=""><span id="userInitial">?</span></button>
-    </div>
+    <button class="user-btn" id="userBtn" type="button" aria-label="Account"><img id="userImg" alt=""><span id="userInitial">?</span></button>
     <div class="user-menu hidden" id="userMenu">
       <button id="menuAccount" type="button">Account</button>
       <button id="menuLogout" type="button">Log out</button>
@@ -148,7 +157,8 @@
       var form = document.getElementById("authForm");
 
       var siteUser = document.getElementById("siteUser");
-      var siteWelcome = document.getElementById("siteWelcome");
+      var welcomeHero = document.getElementById("welcomeHero");
+      var welcomeName = document.getElementById("welcomeName");
       var userBtn = document.getElementById("userBtn");
       var userImg = document.getElementById("userImg");
       var userInitial = document.getElementById("userInitial");
@@ -172,7 +182,8 @@
       function showAuth() {
         auth.classList.remove("hidden");
         siteUser.classList.add("hidden");
-        siteWelcome.textContent = "";
+        welcomeHero.classList.add("hidden");
+        welcomeName.textContent = "";
         accountModal.classList.add("hidden");
       }
 
@@ -215,7 +226,8 @@
         localStorage.setItem("303_nick", nickName);
         auth.classList.add("hidden");
         siteUser.classList.remove("hidden");
-        siteWelcome.textContent = "Welcome " + nickName;
+        welcomeHero.classList.remove("hidden");
+        welcomeName.textContent = nickName;
         setAvatar(userImg, userInitial, p.avatar, nickName);
         setAvatar(accountImg, null, p.avatar, nickName);
         accountName.textContent = nickName;
@@ -302,11 +314,35 @@
       accountModal.onclick = function (e) { if (e.target === accountModal) accountModal.classList.add("hidden"); };
 
       avatarPick.onclick = function () { avatarFile.click(); };
+
+      function uploadAvatar(data) {
+        accountMsg.textContent = "Saving...";
+        fetch(API + "/api/avatar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: token, avatar: data })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.ok) {
+            accountMsg.textContent = "Profile picture updated.";
+            setAvatar(userImg, userInitial, data, nickName);
+            setAvatar(accountImg, null, data, nickName);
+          } else {
+            accountMsg.textContent = (j && j.error) || "Could not update.";
+          }
+        }).catch(function () { accountMsg.textContent = "Could not reach the server."; });
+      }
+
       avatarFile.onchange = function () {
         var file = avatarFile.files && avatarFile.files[0];
         if (!file) return;
         var reader = new FileReader();
         reader.onload = function () {
+          var raw = reader.result;
+          if (file.type === "image/gif") {
+            if (raw.length > 580000) { accountMsg.textContent = "GIF is too large (max ~430 KB)."; return; }
+            uploadAvatar(raw);
+            return;
+          }
           var img = new Image();
           img.onload = function () {
             var canvas = document.createElement("canvas");
@@ -317,23 +353,9 @@
             var w = img.width * scale;
             var h = img.height * scale;
             ctx.drawImage(img, (128 - w) / 2, (128 - h) / 2, w, h);
-            var data = canvas.toDataURL("image/png");
-            accountMsg.textContent = "Saving...";
-            fetch(API + "/api/avatar", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ token: token, avatar: data })
-            }).then(function (r) { return r.json(); }).then(function (j) {
-              if (j && j.ok) {
-                accountMsg.textContent = "Profile picture updated.";
-                setAvatar(userImg, userInitial, data, nickName);
-                setAvatar(accountImg, null, data, nickName);
-              } else {
-                accountMsg.textContent = (j && j.error) || "Could not update.";
-              }
-            }).catch(function () { accountMsg.textContent = "Could not reach the server."; });
+            uploadAvatar(canvas.toDataURL("image/png"));
           };
-          img.src = reader.result;
+          img.src = raw;
         };
         reader.readAsDataURL(file);
       };
@@ -342,7 +364,7 @@
       if (token) loadProfile(); else showAuth();
     })();
   </script>
-  <script src="config.js?v=28"></script>
+  <script src="config.js?v=29"></script>
   <script src="assets/app-v9.js"></script>
 </body>
 </html>
