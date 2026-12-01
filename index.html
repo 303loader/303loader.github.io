@@ -1224,6 +1224,8 @@
       function showPage(name) {
         for (var i = 0; i < pages.length; i++)
           pages[i].classList.toggle("active", pages[i].getAttribute("data-page") === name);
+        var wrap = modal.querySelector(".pv-pages");
+        if (wrap) wrap.scrollTop = 0;
       }
 
       function activateSub(btn) {
