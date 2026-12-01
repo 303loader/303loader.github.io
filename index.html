@@ -57,9 +57,9 @@
     .buy-license b{color:#ff9acb;font-weight:700}
     .buy-license svg{width:13px;height:13px;flex:0 0 auto}
     .product-showcase{width:min(880px,92vw);margin:18px auto 0;padding:0;background:transparent;border:0;text-align:left}
-    .product-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+    .product-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
     .product-head-title{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f4f0fb}
-    .product-row{display:flex;gap:14px;align-items:flex-start}
+    .product-row{display:flex;gap:14px;align-items:flex-start;justify-content:center}
     .product-card{width:140px;flex:0 0 140px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer;transition:transform .24s cubic-bezier(.22,1,.36,1)}
     .product-card:hover,.product-card:focus-visible{transform:translateY(-5px)}
     .product-card:focus-visible{outline:1px solid rgba(255,47,146,.6);outline-offset:4px}
@@ -71,8 +71,8 @@
     .product-card:hover .product-art,.product-card.selected .product-art{border-color:#ff2f92;box-shadow:0 0 24px rgba(255,47,146,.38)}
     .product-name{font-size:10px;font-weight:700;letter-spacing:.08em;color:#f4f0fb;margin-top:5px}
     .product-status{display:inline-block;margin-top:2px;font-size:8px;font-weight:700;letter-spacing:.1em;color:#5ee29a;border:1px solid rgba(94,226,154,.4);background:rgba(94,226,154,.08);padding:1px 7px;border-radius:4px}
-    .product-more{margin-top:7px;font-size:9px;color:#a99ebb;letter-spacing:.04em}
-    .product-hint{font-size:9px;color:#756b88;margin-top:8px;letter-spacing:.03em}
+    .product-more{margin-top:7px;font-size:9px;color:#a99ebb;letter-spacing:.04em;text-align:center}
+    .product-hint{font-size:9px;color:#756b88;margin-top:8px;letter-spacing:.03em;text-align:center}
     .cheat-showcase{width:min(880px,92vw);margin:14px auto 0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,7,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
     .showcase-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
     .showcase-id{display:flex;align-items:center;gap:9px;min-width:0}
@@ -102,10 +102,6 @@
     .fsection{margin-top:6px}
     .fsection-name{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ff9acb;margin-bottom:1px}
     .fopts{font-size:9px;line-height:1.5;color:#a99ebb}
-    .product-actions{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap}
-    .product-action{padding:7px 11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#d9d2e2;font:inherit;font-size:9px;font-weight:700;letter-spacing:.08em;cursor:pointer;transition:border-color .18s,color .18s,background .18s,filter .18s}
-    .product-action:hover{border-color:#ff2f92;color:#fff;background:rgba(255,47,146,.1)}
-    .product-action.active{border-color:#ff2f92;color:#fff;background:rgba(255,47,146,.12)}
     @media (max-width:720px){.product-showcase{margin-top:14px}.cheat-showcase{margin-top:14px;padding:10px}.showcase-sub{display:none}.showcase-grid{grid-template-columns:1fr}.product-row{gap:10px}.product-card{width:128px;flex-basis:128px}.product-art{width:128px;height:157px}.ftab summary{font-size:10.5px;padding:6px 8px}.fopts{font-size:8.5px}}
     @keyframes authShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
     .auth-shake{animation:authShake .45s ease-in-out}
@@ -167,9 +163,6 @@
           <div class="product-name">CS2 INTERNAL</div>
           <span class="product-status">Available</span>
         </button>
-      </div>
-      <div class="product-actions">
-        <button class="product-action" id="showcaseBtn" type="button" aria-expanded="false" aria-controls="cheatShowcase">PICTURES &amp; FEATURES</button>
       </div>
       <div class="product-more">More coming soon...</div>
       <div class="product-hint">Click CS2 Internal to preview the menu and full feature list.</div>
@@ -569,7 +562,6 @@
       var next = document.getElementById("previewNext");
       var card = document.getElementById("cs2Card");
       var showcase = document.getElementById("cheatShowcase");
-      var showcaseBtn = document.getElementById("showcaseBtn");
       if (!shot || !prev || !next) return;
 
       var shots = [
@@ -597,10 +589,6 @@
           card.classList.toggle("selected", open);
           card.setAttribute("aria-expanded", open ? "true" : "false");
         }
-        if (showcaseBtn) {
-          showcaseBtn.classList.toggle("active", open);
-          showcaseBtn.setAttribute("aria-expanded", open ? "true" : "false");
-        }
         if (open) {
           window.setTimeout(function () {
             showcase.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -611,7 +599,6 @@
       prev.addEventListener("click", function () { show(index - 1); });
       next.addEventListener("click", function () { show(index + 1); });
       if (card) card.addEventListener("click", function () { setShowcase(!openState()); });
-      if (showcaseBtn) showcaseBtn.addEventListener("click", function () { setShowcase(!openState()); });
 
       document.addEventListener("keydown", function (e) {
         if (!openState()) return;
