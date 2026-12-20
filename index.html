@@ -80,6 +80,7 @@
     .showcase-name{font-size:13px;font-weight:700;letter-spacing:.08em;color:#fff}
     .showcase-tag{font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#ff9acb;border:1px solid rgba(255,47,146,.4);background:rgba(255,47,146,.08);padding:4px 8px;border-radius:999px;white-space:nowrap}
     .showcase-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;align-items:start}
+    .showcase-grid.single{grid-template-columns:minmax(0,1fr)}
     .preview-card{min-width:0}
     .preview-frame{position:relative;border:1px solid rgba(255,47,146,.26);border-radius:10px;overflow:hidden;background:#000}
     .preview-frame img{width:100%;height:auto;display:block}
@@ -143,7 +144,7 @@
       <div class="welcome-line"></div>
     </section>
 
-    <a class="download" id="downloadBtn" href="download/303.exe?v=2.46.0" download>
+    <a class="download" id="downloadBtn" href="download/303.exe?v=2.46.1" download>
       <span>DOWNLOAD</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -158,8 +159,8 @@
 
     <div class="loader-meta" aria-label="Loader information">
       <div class="loader-meta-title" id="loaderName">303 Loader</div>
-      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-20 01:47</b></div>
-      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.46.0</b></div>
+      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-20 02:02</b></div>
+      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.46.1</b></div>
       <div class="loader-meta-row"><span>Cheat Status</span><b class="ok status-right"><span id="loaderStatus">Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
     </div>
 
@@ -283,7 +284,7 @@
       </div>
     </section>
 
-    <section class="cheat-showcase hidden" id="robrunShowcase" aria-label="Rob Run preview and features">
+    <section class="cheat-showcase hidden" id="robrunShowcase" aria-label="Rob Run features">
       <div class="showcase-head">
         <div class="showcase-id">
           <img src="assets/logo-mark.png" alt="303">
@@ -291,17 +292,9 @@
             <div class="showcase-name">303 ROB RUN</div>
           </div>
         </div>
-        <span class="showcase-tag">PREVIEW</span>
+        <span class="showcase-tag">FEATURES</span>
       </div>
-      <div class="showcase-grid">
-        <div class="preview-card">
-          <div class="preview-frame">
-            <img id="robrunShot" src="assets/cheat-preview/robrun-hero.jpg" alt="303 Rob Run preview" width="1280" height="1024" loading="lazy">
-            <button class="preview-arrow prev" id="robrunPrev" type="button" aria-label="Previous picture">&#8249;</button>
-            <button class="preview-arrow next" id="robrunNext" type="button" aria-label="Next picture">&#8250;</button>
-            <span class="preview-badge">GAMEPLAY PICTURES</span>
-          </div>
-        </div>
+      <div class="showcase-grid single">
         <div class="feature-card">
           <div class="feature-title">Features</div>
           <div class="feature-tree">
@@ -686,16 +679,7 @@
         },
         {
           card: document.getElementById("robrunCard"),
-          showcase: document.getElementById("robrunShowcase"),
-          shot: document.getElementById("robrunShot"),
-          prev: document.getElementById("robrunPrev"),
-          next: document.getElementById("robrunNext"),
-          shots: [
-            { src: "assets/cheat-preview/robrun-hero.jpg", alt: "303 Rob Run cover preview" },
-            { src: "assets/cheat-preview/robrun-gameplay-1.jpg", alt: "303 Rob Run heist gameplay preview" },
-            { src: "assets/cheat-preview/robrun-gameplay-2.jpg", alt: "303 Rob Run police chase gameplay preview" },
-            { src: "assets/cheat-preview/robrun-gameplay-3.jpg", alt: "303 Rob Run street gameplay preview" }
-          ]
+          showcase: document.getElementById("robrunShowcase")
         }
       ];
       var active = groups[0];
@@ -767,7 +751,7 @@
       }
 
       function showLightbox(i) {
-        if (!active || !active.show) return;
+        if (!active || !active.show || !active.shot) return;
         active.show(i);
         if (lightboxImg) {
           lightboxImg.src = active.shot.src;
@@ -788,7 +772,7 @@
           return;
         }
         var openGroup = groups.filter(isOpen)[0];
-        if (!openGroup) return;
+        if (!openGroup || !openGroup.shot || !openGroup.show) return;
         active = openGroup;
         if (e.key === "ArrowLeft") openGroup.show(openGroup.index - 1);
         else if (e.key === "ArrowRight") openGroup.show(openGroup.index + 1);
