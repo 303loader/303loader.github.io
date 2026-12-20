@@ -1,7 +1,7 @@
 {
     "schema":  1,
-    "version":  "2.47.22",
-    "published":  "2026-12-20T17:34:18Z",
+    "version":  "2.47.23",
+    "published":  "2026-12-20T17:40:51Z",
     "game_assembly_sha256":  "4d66edc6f5ac561e3ed59f345a90b6daacd34bc3715090a60bbec31b1525f910",
     "client_sha256":  "637b1ad440061e180e58809e5154de73151262a9d901bb08929948b87e7dad3c",
     "client_size":  36776448,
