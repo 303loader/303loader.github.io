@@ -143,7 +143,7 @@
       <div class="welcome-line"></div>
     </section>
 
-    <a class="download" id="downloadBtn" href="download/303.exe?v=2.45.5" download>
+    <a class="download" id="downloadBtn" href="download/303.exe?v=2.46.0" download>
       <span>DOWNLOAD</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -158,8 +158,8 @@
 
     <div class="loader-meta" aria-label="Loader information">
       <div class="loader-meta-title" id="loaderName">303 Loader</div>
-      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-18 18:03</b></div>
-      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.45.5</b></div>
+      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-20 01:47</b></div>
+      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.46.0</b></div>
       <div class="loader-meta-row"><span>Cheat Status</span><b class="ok status-right"><span id="loaderStatus">Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
     </div>
 
@@ -171,6 +171,11 @@
         <button class="product-card" id="cs2Card" type="button" aria-expanded="false" aria-controls="cheatShowcase">
           <div class="product-art"><img src="assets/cheat-preview/cs2-internal.jpg" alt="CS2 Internal"></div>
           <div class="product-name">CS2 INTERNAL</div>
+          <span class="product-status">Available</span>
+        </button>
+        <button class="product-card" id="robrunCard" type="button" aria-expanded="false" aria-controls="robrunShowcase">
+          <div class="product-art"><img src="assets/cheat-preview/robrun-cover.jpg" alt="Rob Run"></div>
+          <div class="product-name">ROB RUN</div>
           <span class="product-status">Available</span>
         </button>
       </div>
@@ -271,6 +276,91 @@
                 <div class="fsection"><div class="fsection-name">Streamproof</div><div class="fopts">Streamproof ESP</div></div>
                 <div class="fsection"><div class="fsection-name">Size</div><div class="fopts">Menu scale &middot; menu size</div></div>
                 <div class="fsection"><div class="fsection-name">Data</div><div class="fopts">Open data folder</div></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cheat-showcase hidden" id="robrunShowcase" aria-label="Rob Run preview and features">
+      <div class="showcase-head">
+        <div class="showcase-id">
+          <img src="assets/logo-mark.png" alt="303">
+          <div>
+            <div class="showcase-name">303 ROB RUN</div>
+          </div>
+        </div>
+        <span class="showcase-tag">PREVIEW</span>
+      </div>
+      <div class="showcase-grid">
+        <div class="preview-card">
+          <div class="preview-frame">
+            <img id="robrunShot" src="assets/cheat-preview/robrun-hero.jpg" alt="303 Rob Run preview" width="1280" height="1024" loading="lazy">
+            <button class="preview-arrow prev" id="robrunPrev" type="button" aria-label="Previous picture">&#8249;</button>
+            <button class="preview-arrow next" id="robrunNext" type="button" aria-label="Next picture">&#8250;</button>
+            <span class="preview-badge">GAMEPLAY PICTURES</span>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Features</div>
+          <div class="feature-tree">
+            <details class="ftab">
+              <summary>Aimbot</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Aimbot</div><div class="fopts">Enable &middot; keybind &middot; always on / hold / toggle &middot; visible only &middot; closest target first &middot; target line &middot; draw FOV circle &middot; FOV radius &middot; smoothing &middot; aim range</div></div>
+                <div class="fsection"><div class="fsection-name">Silent aim</div><div class="fopts">Enable &middot; keybind &middot; always on / hold / toggle &middot; visible only &middot; closest target first &middot; target line &middot; draw FOV circle &middot; FOV radius &middot; aim range</div></div>
+                <div class="fsection"><div class="fsection-name">Target filters</div><div class="fopts">Ignore downed &middot; civilians &amp; citizens &middot; police &middot; clan members &middot; police coworkers &middot; team members &middot; party members</div></div>
+                <div class="fsection"><div class="fsection-name">Target selection</div><div class="fopts">Target regions &middot; priority weights &middot; head / body regions &middot; legacy bone fallback</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Player visuals</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Players</div><div class="fopts">Enabled &middot; boxes &middot; health &middot; skeleton &middot; chams &middot; vehicle chams &middot; names &middot; weapon icon &middot; distance &middot; armor &middot; status flags</div></div>
+                <div class="fsection"><div class="fsection-name">Boxes</div><div class="fopts">Corners / full box &middot; range &middot; fill opacity &middot; line width</div></div>
+                <div class="fsection"><div class="fsection-name">Health &amp; skeleton</div><div class="fopts">Number / bar / bar + number &middot; skeleton range &middot; line thickness</div></div>
+                <div class="fsection"><div class="fsection-name">Names &amp; labels</div><div class="fopts">Label scale &middot; background opacity &middot; crouching flag &middot; weapon icon size &middot; ESP range</div></div>
+                <div class="fsection"><div class="fsection-name">Filters</div><div class="fopts">Show own character &middot; clan members &middot; police coworkers &middot; ignore downed &middot; civilians &amp; citizens &middot; police &middot; team members &middot; party members</div></div>
+                <div class="fsection"><div class="fsection-name">Preview</div><div class="fopts">Live character preview &middot; rotate &middot; weapon icon &middot; health &middot; armor &middot; distance</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>World</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Radar</div><div class="fopts">Show radar &middot; include world markers</div></div>
+                <div class="fsection"><div class="fsection-name">Camera ESP</div><div class="fopts">Show cameras &middot; hide broken cameras &middot; detection zones &middot; alarm boxes &middot; camera range &middot; zone range &middot; alarm range</div></div>
+                <div class="fsection"><div class="fsection-name">Auto loot</div><div class="fopts">Enabled &middot; epic &middot; legendary &middot; cash &middot; pickup range &middot; auto armor &middot; replace broken armor</div></div>
+                <div class="fsection"><div class="fsection-name">Freecam</div><div class="fopts">Enabled &middot; flight speed &middot; mouse sensitivity &middot; F6 / WASD / Space / Ctrl / Shift</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Items &amp; Skins</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Cargo ESP</div><div class="fopts">Cargo boxes &middot; names &middot; distances &middot; icons &middot; chams &middot; range &middot; rarity filters &middot; type filters</div></div>
+                <div class="fsection"><div class="fsection-name">Inventory</div><div class="fopts">Cargo &amp; item icons &middot; rarity catalogue &middot; filters &middot; cargo configuration</div></div>
+                <div class="fsection"><div class="fsection-name">Skins</div><div class="fopts">Skin gallery &middot; skins &middot; inventory preview</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Chams</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Player chams</div><div class="fopts">Apply to players &middot; glow strength &middot; rim focus &middot; through walls &middot; visibility colors</div></div>
+                <div class="fsection"><div class="fsection-name">Vehicle chams</div><div class="fopts">Glow strength &middot; rim focus &middot; through walls &middot; visibility colors</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Configs</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Profiles</div><div class="fopts">New config &middot; search configs &middot; load &middot; overwrite &middot; delete &middot; config names</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Settings</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Interface</div><div class="fopts">Animated background &middot; reduced motion &middot; streamproof &middot; watermark</div></div>
+                <div class="fsection"><div class="fsection-name">Gameplay</div><div class="fopts">No recoil &middot; instant loot &middot; auto loot status &middot; auto armor status</div></div>
+                <div class="fsection"><div class="fsection-name">System</div><div class="fopts">Kernel injection &middot; unload</div></div>
               </div>
             </details>
           </div>
@@ -573,67 +663,99 @@
   </script>
   <script>
     (function () {
-      var shot = document.getElementById("previewShot");
-      var prev = document.getElementById("previewPrev");
-      var next = document.getElementById("previewNext");
-      var card = document.getElementById("cs2Card");
-      var showcase = document.getElementById("cheatShowcase");
       var lightbox = document.getElementById("shotLightbox");
       var lightboxImg = document.getElementById("shotLightboxImg");
       var lightboxBg = document.getElementById("shotLightboxBg");
       var lightboxClose = document.getElementById("shotLightboxClose");
       var shotPrev = document.getElementById("shotPrev");
       var shotNext = document.getElementById("shotNext");
-      if (!shot || !prev || !next) return;
 
-      var shots = [
-        { src: "assets/cheat-preview/menu-visuals.jpg", alt: "303 cheat Visuals menu preview" },
-        { src: "assets/cheat-preview/menu-movement.jpg", alt: "303 cheat Movement menu preview" },
-        { src: "assets/cheat-preview/esp.jpg", alt: "303 cheat ESP preview" },
-        { src: "assets/cheat-preview/gameplay.jpg", alt: "303 cheat gameplay preview" }
+      var groups = [
+        {
+          card: document.getElementById("cs2Card"),
+          showcase: document.getElementById("cheatShowcase"),
+          shot: document.getElementById("previewShot"),
+          prev: document.getElementById("previewPrev"),
+          next: document.getElementById("previewNext"),
+          shots: [
+            { src: "assets/cheat-preview/menu-visuals.jpg", alt: "303 cheat Visuals menu preview" },
+            { src: "assets/cheat-preview/menu-movement.jpg", alt: "303 cheat Movement menu preview" },
+            { src: "assets/cheat-preview/esp.jpg", alt: "303 cheat ESP preview" },
+            { src: "assets/cheat-preview/gameplay.jpg", alt: "303 cheat gameplay preview" }
+          ]
+        },
+        {
+          card: document.getElementById("robrunCard"),
+          showcase: document.getElementById("robrunShowcase"),
+          shot: document.getElementById("robrunShot"),
+          prev: document.getElementById("robrunPrev"),
+          next: document.getElementById("robrunNext"),
+          shots: [
+            { src: "assets/cheat-preview/robrun-hero.jpg", alt: "303 Rob Run cover preview" },
+            { src: "assets/cheat-preview/robrun-gameplay-1.jpg", alt: "303 Rob Run heist gameplay preview" },
+            { src: "assets/cheat-preview/robrun-gameplay-2.jpg", alt: "303 Rob Run police chase gameplay preview" },
+            { src: "assets/cheat-preview/robrun-gameplay-3.jpg", alt: "303 Rob Run street gameplay preview" }
+          ]
+        }
       ];
-      var index = 0;
+      var active = groups[0];
 
-      function show(i) {
-        index = (i + shots.length) % shots.length;
-        shot.src = shots[index].src;
-        shot.alt = shots[index].alt;
+      groups.forEach(function (group) {
+        if (!group.shot || !group.prev || !group.next) return;
+        group.index = 0;
+        group.show = function (i) {
+          group.index = (i + group.shots.length) % group.shots.length;
+          group.shot.src = group.shots[group.index].src;
+          group.shot.alt = group.shots[group.index].alt;
+        };
+        group.prev.addEventListener("click", function () {
+          active = group;
+          group.show(group.index - 1);
+        });
+        group.next.addEventListener("click", function () {
+          active = group;
+          group.show(group.index + 1);
+        });
+        group.shot.addEventListener("click", function () {
+          active = group;
+          openShot();
+        });
+      });
+
+      function isOpen(group) {
+        return !!(group && group.showcase && !group.showcase.classList.contains("hidden"));
       }
 
-      function showLightbox(i) {
-        show(i);
-        if (lightboxImg) {
-          lightboxImg.src = shot.src;
-          lightboxImg.alt = shot.alt;
-        }
-      }
-
-      function openState() {
-        return showcase && !showcase.classList.contains("hidden");
-      }
-
-      function setShowcase(open) {
-        if (!showcase) return;
-        showcase.classList.toggle("hidden", !open);
-        if (card) {
-          card.classList.toggle("selected", open);
-          card.setAttribute("aria-expanded", open ? "true" : "false");
-        }
-        if (open) {
+      function setShowcase(openGroup) {
+        groups.forEach(function (group) {
+          if (!group.showcase) return;
+          var open = group === openGroup;
+          group.showcase.classList.toggle("hidden", !open);
+          if (group.card) {
+            group.card.classList.toggle("selected", open);
+            group.card.setAttribute("aria-expanded", open ? "true" : "false");
+          }
+        });
+        if (openGroup) {
+          active = openGroup;
           window.setTimeout(function () {
-            showcase.scrollIntoView({ behavior: "smooth", block: "start" });
+            openGroup.showcase.scrollIntoView({ behavior: "smooth", block: "start" });
           }, 30);
         }
       }
 
-      prev.addEventListener("click", function () { show(index - 1); });
-      next.addEventListener("click", function () { show(index + 1); });
-      if (card) card.addEventListener("click", function () { setShowcase(!openState()); });
+      groups.forEach(function (group) {
+        if (!group.card || !group.showcase) return;
+        group.card.addEventListener("click", function () {
+          if (isOpen(group)) setShowcase(null);
+          else setShowcase(group);
+        });
+      });
 
       function openShot() {
-        if (!lightbox || !lightboxImg) return;
-        lightboxImg.src = shot.src;
-        lightboxImg.alt = shot.alt;
+        if (!lightbox || !lightboxImg || !active || !active.shot) return;
+        lightboxImg.src = active.shot.src;
+        lightboxImg.alt = active.shot.alt;
         lightbox.classList.remove("hidden");
         document.body.classList.add("shot-lock");
       }
@@ -644,22 +766,32 @@
         document.body.classList.remove("shot-lock");
       }
 
-      shot.addEventListener("click", openShot);
+      function showLightbox(i) {
+        if (!active || !active.show) return;
+        active.show(i);
+        if (lightboxImg) {
+          lightboxImg.src = active.shot.src;
+          lightboxImg.alt = active.shot.alt;
+        }
+      }
+
       if (lightboxBg) lightboxBg.addEventListener("click", closeShot);
       if (lightboxClose) lightboxClose.addEventListener("click", closeShot);
-      if (shotPrev) shotPrev.addEventListener("click", function () { showLightbox(index - 1); });
-      if (shotNext) shotNext.addEventListener("click", function () { showLightbox(index + 1); });
+      if (shotPrev) shotPrev.addEventListener("click", function () { showLightbox(active.index - 1); });
+      if (shotNext) shotNext.addEventListener("click", function () { showLightbox(active.index + 1); });
 
       document.addEventListener("keydown", function (e) {
         if (lightbox && !lightbox.classList.contains("hidden")) {
           if (e.key === "Escape") closeShot();
-          else if (e.key === "ArrowLeft") showLightbox(index - 1);
-          else if (e.key === "ArrowRight") showLightbox(index + 1);
+          else if (e.key === "ArrowLeft") showLightbox(active.index - 1);
+          else if (e.key === "ArrowRight") showLightbox(active.index + 1);
           return;
         }
-        if (!openState()) return;
-        if (e.key === "ArrowLeft") show(index - 1);
-        else if (e.key === "ArrowRight") show(index + 1);
+        var openGroup = groups.filter(isOpen)[0];
+        if (!openGroup) return;
+        active = openGroup;
+        if (e.key === "ArrowLeft") openGroup.show(openGroup.index - 1);
+        else if (e.key === "ArrowRight") openGroup.show(openGroup.index + 1);
       });
     })();
   </script>
