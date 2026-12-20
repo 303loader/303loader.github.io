@@ -1,12 +1,12 @@
 {
     "schema":  1,
-    "version":  "2.47.17",
-    "published":  "2026-12-20T15:50:38Z",
+    "version":  "2.47.18",
+    "published":  "2026-12-20T16:07:47Z",
     "game_assembly_sha256":  "4d66edc6f5ac561e3ed59f345a90b6daacd34bc3715090a60bbec31b1525f910",
-    "client_sha256":  "b407666e38b17634e684384679bef74cd28af5783fd174e272fe52abcc28e9d3",
-    "client_size":  30666752,
-    "mapper_sha256":  "78d66a96d20aa2437629092f66015369490a3adc1eda06c8e02133cc3431cb37",
-    "mapper_size":  548352,
-    "driver_sha256":  "56bb20f7650984366e582e6d38518837455597825c05aedf710ee7565db13956",
-    "driver_size":  12800
+    "client_sha256":  "4ed8ac46f3eaed42ba63fef91ca8a6829fadb636bb3297742d324bcc05669940",
+    "client_size":  30667776,
+    "mapper_sha256":  "0ebd45cb22bbb221aebdd0424cc9518b076e861e856b2819c2619c877e9cbbb9",
+    "mapper_size":  566272,
+    "driver_sha256":  "3ecc8e8c5485008c854614052dbc2a3b1e99f9600fde339a075b4e0c73e53733",
+    "driver_size":  13312
 }
