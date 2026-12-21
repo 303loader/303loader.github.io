@@ -1,13 +1,13 @@
 // 303 website configuration.
 window.LOADER_CONFIG = {
   // The file the Download button serves, relative to this folder.
-  downloadUrl: "download/303.exe?v=2.47.52",
+  downloadUrl: "download/303.exe?v=2.47.53",
 
   discordUrl: "https://discord.gg/VgUWgxAkTt",
 
   // Loader information shown below the download button.
   loaderName: "303 Loader",
-  lastUpdate: "2026-12-21 04:55",
-  version: "2.47.52",
+  lastUpdate: "2026-12-21 18:33",
+  version: "2.47.53",
   status: "Undetected"
 };
