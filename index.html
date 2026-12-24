@@ -113,7 +113,7 @@
     .fsection{margin-top:6px}
     .fsection-name{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ff9acb;margin-bottom:1px}
     .fopts{font-size:9px;line-height:1.5;color:#a99ebb}
-    @media (max-width:720px){.product-showcase{margin-top:14px}.cheat-showcase{margin-top:14px;padding:10px}.showcase-sub{display:none}.showcase-grid{grid-template-columns:1fr}.product-row{gap:10px}.product-card{width:128px;flex-basis:128px}.product-art{width:128px;height:157px}.ftab summary{font-size:10.5px;padding:6px 8px}.fopts{font-size:8.5px}}
+    @media (max-width:720px){.product-showcase{margin-top:14px}.cheat-showcase{margin-top:14px;padding:10px}.showcase-sub{display:none}.showcase-grid{grid-template-columns:1fr}.product-row{gap:10px;flex-wrap:wrap}.product-card{width:128px;flex-basis:128px}.product-art{width:128px;height:157px}.ftab summary{font-size:10.5px;padding:6px 8px}.fopts{font-size:8.5px}}
     @keyframes authShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
     .auth-shake{animation:authShake .45s ease-in-out}
   </style>
@@ -144,7 +144,7 @@
       <div class="welcome-line"></div>
     </section>
 
-    <a class="download" id="downloadBtn" href="download/303.exe?v=2.50.4" download>
+    <a class="download" id="downloadBtn" href="https://github.com/303loader/303loader.github.io/releases/download/v2.51.0/303.exe" download>
       <span>DOWNLOAD</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -159,8 +159,8 @@
 
     <div class="loader-meta" aria-label="Loader information">
       <div class="loader-meta-title" id="loaderName">303 Loader</div>
-      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-24 02:37</b></div>
-      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.50.4</b></div>
+      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-24 14:40</b></div>
+      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.51.0</b></div>
       <div class="loader-meta-row"><span>Cheat Status</span><b class="ok status-right"><span id="loaderStatus">Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
     </div>
 
@@ -177,6 +177,11 @@
         <button class="product-card" id="robrunCard" type="button" aria-expanded="false" aria-controls="robrunShowcase">
           <div class="product-art"><img src="assets/cheat-preview/robrun-cover.jpg" alt="Rob Run External"></div>
           <div class="product-name">ROB RUN External</div>
+          <span class="product-status">Available</span>
+        </button>
+        <button class="product-card" id="sotCard" type="button" aria-expanded="false" aria-controls="sotShowcase">
+          <div class="product-art"><img src="assets/cheat-preview/sot-external.jpg" alt="Sea of Thieves External"></div>
+          <div class="product-name">SEA OF THIEVES External</div>
           <span class="product-status">Available</span>
         </button>
       </div>
@@ -362,6 +367,79 @@
                 <div class="fsection"><div class="fsection-name">Interface</div><div class="fopts">Animated glowing menu &middot; open/close zoom &amp; fade &middot; animated background &middot; reduced motion &middot; streamproof &middot; watermark</div></div>
                 <div class="fsection"><div class="fsection-name">Menu appearance</div><div class="fopts">Menu color picker (HSV &amp; HEX) &middot; live accent &middot; reset to default</div></div>
                 <div class="fsection"><div class="fsection-name">System</div><div class="fopts">Kernel injection &middot; unload</div></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cheat-showcase hidden" id="sotShowcase" aria-label="Sea of Thieves External preview and features">
+      <div class="showcase-head">
+        <div class="showcase-id">
+          <img src="assets/logo-mark.png" alt="303">
+          <div>
+            <div class="showcase-name">303 SEA OF THIEVES EXTERNAL</div>
+          </div>
+        </div>
+        <span class="showcase-tag">PREVIEW</span>
+      </div>
+      <div class="showcase-grid">
+        <div class="preview-card">
+          <div class="preview-frame">
+            <img id="sotPreviewShot" src="assets/cheat-preview/sot-esp.jpg" alt="303 Sea of Thieves External ESP menu preview" width="1280" height="1024" loading="lazy">
+            <button class="preview-arrow prev" id="sotPreviewPrev" type="button" aria-label="Previous picture">&#8249;</button>
+            <button class="preview-arrow next" id="sotPreviewNext" type="button" aria-label="Next picture">&#8250;</button>
+            <span class="preview-badge">GAMEPLAY PICTURES</span>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Features</div>
+          <div class="feature-tree">
+            <details class="ftab">
+              <summary>ESP</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Master</div><div class="fopts">Master ESP toggle</div></div>
+                <div class="fsection"><div class="fsection-name">Ships ESP</div><div class="fopts">Ships &middot; distance &middot; name &middot; water level &middot; holes &middot; holes zone &middot; max distance &middot; color</div></div>
+                <div class="fsection"><div class="fsection-name">Players ESP</div><div class="fopts">Box &middot; name &middot; distance &middot; health &middot; lines &middot; ignore teammates (crew) &middot; skeleton &middot; skeleton thickness &middot; colors &middot; max distance</div></div>
+                <div class="fsection"><div class="fsection-name">Items / Loot ESP</div><div class="fopts">Distance &middot; name &middot; max distance &middot; rarity filters (common, rare, legendary, mythical, special) &middot; rarity colors</div></div>
+                <div class="fsection"><div class="fsection-name">Hostiles / Skeletons ESP</div><div class="fopts">Box &middot; name &middot; distance &middot; health &middot; lines &middot; skeleton &middot; type filters (skeletons, phantoms, ocean crawlers, sirens, sharks, megalodon, mermaids) &middot; colors</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Aimbot</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Aimbot</div><div class="fopts">Enable &middot; FOV circle &amp; color &middot; aim line &amp; color &middot; FOV size &middot; smoothing &middot; max distance &middot; change key &middot; target players &middot; target skeletons &middot; ignore teammates (crew)</div></div>
+                <div class="fsection"><div class="fsection-name">Silent aim</div><div class="fopts">Enable &middot; FOV circle &amp; color &middot; FOV size &middot; max distance &middot; any angle (ignore FOV) &middot; velocity prediction &middot; prediction smoothing &middot; change key &middot; target players &middot; target skeletons &middot; target teammates / enemies</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Misc</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Weapon modifications</div><div class="fopts">Quick swap &middot; fast reload &middot; fast scope (ADS) &middot; fast zoom</div></div>
+                <div class="fsection"><div class="fsection-name">Lighting</div><div class="fopts">Always day &middot; no fog (overworld and underwater)</div></div>
+                <div class="fsection"><div class="fsection-name">Visual</div><div class="fopts">FOV changer &middot; NO ZOOM &middot; custom crosshair &middot; crosshair size &middot; crosshair color</div></div>
+                <div class="fsection"><div class="fsection-name">Other</div><div class="fopts">Stream proof mode &middot; hotkeys (INS menu, F1 debug info)</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Configs</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Configuration</div><div class="fopts">Config name &middot; save config &middot; load config &middot; available configs &middot; refresh list</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Settings</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Menu appearance</div><div class="fopts">Menu color &middot; preset colors &middot; menu opacity &middot; menu animations</div></div>
+                <div class="fsection"><div class="fsection-name">Unload cheat</div><div class="fopts">Clean unload restores weapon timings, fog, time of day, movement and FOV changes</div></div>
+                <div class="fsection"><div class="fsection-name">Hotkeys</div><div class="fopts">INS toggle menu &middot; F1 toggle debug info &middot; unload in Settings</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>303 Loader</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Launch</div><div class="fopts">Steam / Xbox edition selector &middot; kernel backend maps before Easy Anti-Cheat &middot; game launches with the external client &middot; INS toggles the menu</div></div>
               </div>
             </details>
           </div>
@@ -688,6 +766,17 @@
         {
           card: document.getElementById("robrunCard"),
           showcase: document.getElementById("robrunShowcase")
+        },
+        {
+          card: document.getElementById("sotCard"),
+          showcase: document.getElementById("sotShowcase"),
+          shot: document.getElementById("sotPreviewShot"),
+          prev: document.getElementById("sotPreviewPrev"),
+          next: document.getElementById("sotPreviewNext"),
+          shots: [
+            { src: "assets/cheat-preview/sot-esp.jpg", alt: "303 Sea of Thieves External ESP menu preview" },
+            { src: "assets/cheat-preview/sot-aimbot.jpg", alt: "303 Sea of Thieves External Aimbot menu preview" }
+          ]
         }
       ];
       var active = groups[0];
@@ -787,7 +876,7 @@
       });
     })();
   </script>
-  <script src="config.js?v=155"></script>
+  <script src="config.js?v=156"></script>
   <script src="assets/app-v10.js"></script>
 </body>
 </html>
