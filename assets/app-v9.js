@@ -328,8 +328,8 @@
     if (!btn) return;
 
     var TRACKS = [
-      { url: "assets/theme-space.mp3?v=8", volume: 0.32, buffer: null, source: null, gain: null, loading: false },
-      { url: "assets/theme-matrix.mp3?v=8", volume: 0.30, buffer: null, source: null, gain: null, loading: false }
+      { url: "assets/theme-space.mp3?v=8", volume: 0.08, buffer: null, source: null, gain: null, loading: false },
+      { url: "assets/theme-matrix.mp3?v=8", volume: 0.075, buffer: null, source: null, gain: null, loading: false }
     ];
     var wanted = true;
     var active = mode === "matrix" ? 1 : 0;
