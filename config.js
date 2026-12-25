@@ -1,13 +1,13 @@
 ﻿// 303 website configuration.
 window.LOADER_CONFIG = {
   // Download button target. Releases are used because the loader is over GitHub's 100 MB git file limit.
-  downloadUrl: "https://github.com/303loader/303loader.github.io/releases/download/v2.64.15/303.exe",
+  downloadUrl: "https://github.com/303loader/303loader.github.io/releases/download/v2.64.16/303.exe",
 
   discordUrl: "https://discord.gg/VgUWgxAkTt",
 
   // Loader information shown below the download button.
   loaderName: "303 Loader",
-  lastUpdate: "2026-12-25 17:09",
-  version: "2.64.15",
+  lastUpdate: "2026-12-25 17:22",
+  version: "2.64.16",
   status: "Undetected"
 };
