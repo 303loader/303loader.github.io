@@ -1,0 +1,12 @@
+{
+    "schema":  1,
+    "version":  "2.50.12",
+    "published":  "2026-12-25T10:55:56Z",
+    "game_assembly_sha256":  "0974d66476e052865dbfcae73a3554ac597c26cae0163ddcd59328c7975a68bd",
+    "client_sha256":  "1946a92f372f18c96cd6ee6122c744125307a9826063587bd8af719ca86c0e61",
+    "client_size":  43791888,
+    "mapper_sha256":  "babe4dc36777afd6d5d8ff51156d89a6dff04f0ccd330616fb886edbc9039194",
+    "mapper_size":  576016,
+    "driver_sha256":  "051b2423cf09ff63b8e1bd7ee906c5c6aaefd236aeea45310f7c9fa723a5445e",
+    "driver_size":  14336
+}
