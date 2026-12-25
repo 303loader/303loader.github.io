@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -111,7 +111,7 @@
     .ftab summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#f4f0fb;cursor:pointer;user-select:none}
     .ftab summary::-webkit-details-marker{display:none}
     .ftab summary::after{content:"+";color:#ff2f92;font-size:13px;font-weight:700}
-    .ftab[open] summary::after{content:"â’"}
+    .ftab[open] summary::after{content:"Ă˘Ââ€™"}
     .ftab[open]{border-color:rgba(255,47,146,.28);background:rgba(255,47,146,.04)}
     .ftab-body{padding:0 9px 8px}
     .fsection{margin-top:6px}
@@ -148,7 +148,7 @@
       <div class="welcome-line"></div>
     </section>
 
-    <a class="download" id="downloadBtn" href="https://github.com/303loader/303loader.github.io/releases/download/v2.64.14/303.exe" download>
+    <a class="download" id="downloadBtn" href="https://github.com/303loader/303loader.github.io/releases/download/v2.64.15/303.exe" download>
       <span>DOWNLOAD</span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -163,8 +163,8 @@
 
     <div class="loader-meta" aria-label="Loader information">
       <div class="loader-meta-title" id="loaderName">303 Loader</div>
-      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-25 16:22</b></div>
-      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.64.14</b></div>
+      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-25 17:09</b></div>
+      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.64.15</b></div>
       <div class="loader-meta-row cheat-status-head"><span>Cheat Status</span></div>
       <div class="loader-meta-row cheat-status-row"><span>CS2 Internal</span><b class="ok status-right"><span>Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
       <div class="loader-meta-row cheat-status-row"><span>Rob Run External</span><b class="ok status-right"><span>Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
@@ -598,7 +598,7 @@
         if (product.active) {
           meta = product.expires
             ? "Active until " + new Date(product.expires * 1000).toLocaleDateString()
-            : (product.days ? "Active Â· " + product.days + " days" : "Lifetime license");
+            : (product.days ? "Active Ă‚Â· " + product.days + " days" : "Lifetime license");
         } else {
           meta = "Status: " + product.status;
         }
@@ -892,7 +892,7 @@
       });
     })();
   </script>
-  <script src="config.js?v=194"></script>
+  <script src="config.js?v=195"></script>
   <script src="assets/app-v10.js"></script>
 </body>
 </html>
