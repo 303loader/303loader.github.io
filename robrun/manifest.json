@@ -1,7 +1,7 @@
 {
     "schema":  1,
-    "version":  "1.11.14",
-    "published":  "2026-12-26T09:53:22Z",
+    "version":  "1.11.4",
+    "published":  "2026-12-26T10:08:53Z",
     "game_assembly_sha256":  "fa80731f1ab3be51371f96bca09962004ab08019119fe308a628e3d339165b9d",
     "client_sha256":  "456d5d3cb2a4fb5c53a695bb2d9b37b47c5d6887e15ca9b00707b36a8f198cce",
     "client_size":  43858432,
