@@ -1,4 +1,4 @@
-﻿// 303 website configuration.
+// 303 website configuration.
 window.LOADER_CONFIG = {
   // Download is handled by the account Worker (/api/download) after login and
   // license-key verification. No direct public loader URL is exposed here.
@@ -8,7 +8,7 @@ window.LOADER_CONFIG = {
 
   // Loader information shown below the download button.
   loaderName: "303 Loader",
-  lastUpdate: "2026-12-30 17:33",
+  lastUpdate: "2026-12-30 17:45",
   version: "2.64.110",
   status: "Undetected"
 };
