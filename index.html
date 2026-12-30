@@ -169,10 +169,10 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
 
-    <p class="file-note">303.zip &middot; extract 303.exe + 303.bind together &middot; Windows 10/11</p>
+    <p class="file-note">303.zip &middot; single 303.exe &middot; Windows 10/11</p>
     <div class="license-gate" id="licenseGate">
       <input id="downloadKey" type="text" placeholder="License key (303-XXXXXXXX or 303LIC1...)" autocomplete="off" spellcheck="false">
-      <div id="downloadMsg">Create an account, log in and enter your license key to download. The key locks to your account after first use. Extract 303.exe and 303.bind into the same folder.</div>
+      <div id="downloadMsg">Create an account, log in and enter your license key to download. The key locks to your account after first use. Extract and run 303.exe.</div>
     </div>
 
     <a class="buy-license" href="https://discord.gg/VgUWgxAkTt" target="_blank" rel="noopener">
@@ -183,8 +183,8 @@
 
     <div class="loader-meta" aria-label="Loader information">
       <div class="loader-meta-title" id="loaderName">303 Loader</div>
-      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-30 16:02</b></div>
-      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.64.104</b></div>
+      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-30 16:26</b></div>
+      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.64.106</b></div>
       <div class="loader-meta-row cheat-status-head"><span>Cheat Status</span></div>
       <div class="loader-meta-row cheat-status-row"><span>CS2 Internal</span><b class="ok status-right"><span>Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
       <div class="loader-meta-row cheat-status-row"><span>Rob Run External</span><b class="ok status-right"><span>Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
@@ -900,7 +900,7 @@
           a.remove();
           setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
           downloadBusy = false;
-          setDownloadMsg("License verified. Download started. Extract 303.exe and 303.bind into the same folder.", "good");
+          setDownloadMsg("License verified. Download started. Extract and run 303.exe.", "good");
         }).catch(function (err) {
           downloadBusy = false;
           setDownloadMsg((err && err.message) || "Download failed.", "bad");
