@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <title>303 Loader</title>
+  <link rel="icon" href="assets/logo-mark.png">
+  <link rel="stylesheet" href="assets/style-v10.css?v=12">
+  <style>
+    .auth{width:min(330px,86vw);margin:26px auto 0;padding:16px;border:1px solid rgba(255,47,146,.28);border-radius:14px;background:rgba(10,8,15,.72);backdrop-filter:blur(10px);text-align:left}
+    .auth-tabs{display:flex;gap:8px;margin-bottom:12px}
+    .auth-tabs button{flex:1;background:transparent;border:1px solid rgba(255,255,255,.12);color:#a79db8;padding:8px 6px;border-radius:8px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.04em}
+    .auth-tabs button.active{border-color:#ff2f92;color:#fff;background:rgba(255,47,146,.12)}
+    .auth input{display:block;width:100%;box-sizing:border-box;margin-bottom:8px;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:rgba(0,0,0,.35);color:#f0edf7;font:inherit;font-size:13px;outline:none}
+    .auth input:focus{border-color:rgba(255,47,146,.6)}
+    .auth button[type=submit]{width:100%;padding:11px;border:0;border-radius:8px;background:linear-gradient(135deg,#b32468,#ff2f92);color:#fff;font:inherit;font-size:12px;font-weight:700;letter-spacing:.12em;cursor:pointer}
+    .auth button[type=submit]:disabled{opacity:.6;cursor:default}
+    #authMsg{margin-top:10px;font-size:12px;line-height:1.4;color:#a79db8;min-height:16px}
+    #authMsg.bad{color:#ff8a95}
+    #authMsg.good{color:#5ee29a}
+    .hidden{display:none!important}
+    .site-user{position:fixed;top:18px;right:18px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+    .welcome-hero{margin:4px auto 20px;text-align:center;animation:welcomeIn .9s cubic-bezier(.22,1,.36,1) both}
+    .welcome-kicker{font-size:10px;letter-spacing:.42em;color:#a79db8;text-transform:uppercase;margin-bottom:8px;animation:welcomeGlow 3.5s ease-in-out infinite}
+    .welcome-name{margin:0;font-size:clamp(26px,5.6vw,42px);letter-spacing:.03em;font-weight:700;background:linear-gradient(90deg,#ff2f92,#ff9acb,#ff2f92);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:welcomeShimmer 4s linear infinite;filter:drop-shadow(0 0 18px rgba(255,47,146,.35))}
+    .welcome-line{width:130px;height:2px;margin:12px auto 0;background:linear-gradient(90deg,transparent,#ff2f92,transparent);animation:welcomeLine 3s ease-in-out infinite}
+    @keyframes welcomeIn{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+    @keyframes welcomeShimmer{to{background-position:200% 0}}
+    @keyframes welcomeLine{0%,100%{opacity:.35;transform:scaleX(.6)}50%{opacity:1;transform:scaleX(1)}}
+    @keyframes welcomeGlow{0%,100%{opacity:.5}50%{opacity:1}}
+    .user-btn{width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,47,146,.55);background:#1a1220;cursor:pointer;padding:0;overflow:hidden;display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;font-family:inherit}
+    .user-btn img{width:100%;height:100%;object-fit:cover;display:none}
+    .user-menu{background:#12101a;border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden;min-width:150px;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+    .user-menu button{display:block;width:100%;background:none;border:0;color:#f0edf7;text-align:left;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}
+    .user-menu button:hover{background:rgba(255,47,146,.14)}
+    .account-modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.68);display:grid;place-items:center;padding:20px}
+    .account-card{width:min(390px,92vw);max-height:88vh;overflow:auto;background:#0f0d16;border:1px solid rgba(255,47,146,.3);border-radius:16px;padding:18px;position:relative;text-align:left}
+    .account-close{position:absolute;top:8px;right:12px;background:none;border:0;color:#a79db8;font-size:22px;line-height:1;cursor:pointer}
+    .account-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+    .account-head img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,47,146,.5);background:#1a1220;display:none}
+    .account-head b{font-size:16px;color:#fff}
+    .account-sub{color:#a79db8;font-size:11px}
+    .account-section-title{color:#a79db8;font-size:10px;letter-spacing:.14em;margin:14px 0 6px;text-transform:uppercase}
+    .product-box{background:#15121d;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px}
+    .product-name{font-weight:700;font-size:14px;color:#fff}
+    .product-meta{color:#a79db8;font-size:12px;margin-top:4px}
+    .product-meta.product-active{color:#5ee29a}
+    .account-btn{width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:transparent;color:#f0edf7;font:inherit;font-size:12px;letter-spacing:.06em;cursor:pointer}
+    .account-btn:hover{border-color:#ff2f92}
+    .buy-license{display:flex;align-items:center;justify-content:center;gap:7px;width:min(430px,90vw);margin:12px auto 0;padding:7px 14px;border:1px solid rgba(255,47,146,.35);border-radius:999px;background:rgba(255,47,146,.08);color:#f0edf7;font-size:11px;line-height:1.2;letter-spacing:.04em;text-decoration:none;transition:background .18s,border-color .18s,transform .18s}
+    .buy-license:hover{background:rgba(255,47,146,.16);border-color:#ff2f92;transform:translateY(-1px)}
+    .buy-license b{color:#ff9acb;font-weight:700}
+    .buy-license svg{width:13px;height:13px;flex:0 0 auto}
+    .license-gate{width:min(360px,86vw);margin:12px auto 0;text-align:center}
+    .license-gate input{width:100%;box-sizing:border-box;padding:10px 13px;border-radius:8px;border:1px solid rgba(255,47,146,.3);background:rgba(10,8,15,.75);color:#f0edf7;font:inherit;font-size:12px;outline:none;text-align:center}
+    .license-gate input:focus{border-color:#ff2f92;box-shadow:0 0 0 2px rgba(255,47,146,.14)}
+    #downloadMsg{margin-top:7px;font-size:11px;line-height:1.4;color:#a79db8;min-height:15px}
+    #downloadMsg.bad{color:#ff8a95}#downloadMsg.good{color:#5ee29a}
+    .product-showcase{width:min(880px,92vw);margin:18px auto 0;padding:0;background:transparent;border:0;text-align:left}
+    .product-head{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:8px}
+    .product-head-title{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f4f0fb}
+    .product-row{display:flex;gap:14px;align-items:flex-start;justify-content:center}
+    .product-card{width:140px;flex:0 0 140px;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center;cursor:pointer;transition:transform .24s cubic-bezier(.22,1,.36,1)}
+    .product-card:hover,.product-card:focus-visible{transform:translateY(-5px)}
+    .product-card:focus-visible{outline:1px solid rgba(255,47,146,.6);outline-offset:4px}
+    .product-art{width:140px;height:172px;border:1px solid rgba(255,255,255,.12);border-radius:8px;overflow:hidden;background:#08070c;position:relative;transition:border-color .22s,box-shadow .22s}
+    .product-art::after{content:"";position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.16) 50%,transparent 65%);transform:translateX(-120%);transition:transform .65s ease;pointer-events:none}
+    .product-card:hover .product-art::after{transform:translateX(120%)}
+    .product-art img{width:100%;height:100%;object-fit:fill;display:block;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+    .product-card:hover .product-art img{transform:scale(1.05)}
+    .product-card:hover .product-art,.product-card.selected .product-art{border-color:#ff2f92;box-shadow:0 0 24px rgba(255,47,146,.38)}
+    #sotCard .product-art{box-shadow:0 0 18px rgba(255,255,255,.18)}
+    #sotCard:hover .product-art,#sotCard.selected .product-art,#sotCard:focus-visible .product-art{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,.82),0 0 36px rgba(255,255,255,.52)}
+    #sotCard:hover .product-name,#sotCard.selected .product-name{text-shadow:0 0 12px rgba(255,255,255,.55)}
+    #sotCard:focus-visible{outline-color:rgba(255,255,255,.7)}
+    .product-name{font-size:10px;font-weight:700;letter-spacing:.08em;color:#f4f0fb;margin-top:5px}
+    .product-status{display:inline-block;margin-top:2px;font-size:8px;font-weight:700;letter-spacing:.1em;color:#5ee29a;border:1px solid rgba(94,226,154,.4);background:rgba(94,226,154,.08);padding:1px 7px;border-radius:4px}
+    .product-status.working{color:#ffd166;border-color:rgba(255,209,102,.4);background:rgba(255,209,102,.08)}
+    .product-tag{position:absolute;left:6px;top:6px;z-index:2;display:inline-flex;align-items:center;justify-content:center;height:16px;padding:0 9px;border-radius:999px;border:1px solid rgba(236,239,247,.8);background:rgba(14,16,22,.84);color:#fcfdff;font-size:8px;font-weight:700;line-height:1;letter-spacing:.06em;pointer-events:none;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+    .product-more{margin-top:7px;font-size:9px;color:#a99ebb;letter-spacing:.04em;text-align:center}
+    .loader-meta-row b.status-right{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px}
+    .cheat-status-head{margin-top:1px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08);color:#f4f0fb;font-weight:700;letter-spacing:.18em}
+    .cheat-status-row span:first-child{text-transform:none;letter-spacing:.04em;font-weight:600;color:#d9d3e5}
+    .loader-meta-row b.working{color:#ffd166;text-shadow:0 0 12px rgba(255,209,102,.35);animation:okPulse 2.6s ease-in-out infinite}
+    .cheat-showcase{width:min(880px,92vw);margin:14px auto 0;padding:12px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(9,7,13,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);text-align:left}
+    #sotShowcase{border-color:rgba(255,255,255,.24);box-shadow:0 0 28px rgba(255,255,255,.16),0 18px 46px rgba(0,0,0,.34)}
+    #sotShowcase .showcase-tag{color:#fcfdff;border-color:rgba(236,239,247,.55);background:rgba(255,255,255,.08)}
+    .showcase-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .showcase-id{display:flex;align-items:center;gap:9px;min-width:0}
+    .showcase-id img{width:34px;height:34px;border-radius:8px;object-fit:contain;background:rgba(255,47,146,.08);border:1px solid rgba(255,47,146,.28);padding:4px}
+    .showcase-name{font-size:13px;font-weight:700;letter-spacing:.08em;color:#fff}
+    .showcase-tag{font-size:8.5px;font-weight:700;letter-spacing:.18em;color:#ff9acb;border:1px solid rgba(255,47,146,.4);background:rgba(255,47,146,.08);padding:4px 8px;border-radius:999px;white-space:nowrap}
+    .showcase-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:12px;align-items:start}
+    .showcase-grid.single{grid-template-columns:minmax(0,1fr)}
+    .light-info{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px;padding:11px 12px;border:1px solid rgba(236,239,247,.28);border-radius:10px;background:rgba(255,255,255,.04);box-shadow:0 0 22px rgba(255,255,255,.08)}
+    .light-info .product-tag{position:static;flex:0 0 auto;height:18px;padding:0 10px;font-size:9px;box-shadow:none}
+    .light-info p{margin:0;font-size:11px;line-height:1.55;color:#d9d3e5}
+    .light-info b{color:#fff}
+    .preview-card{min-width:0}
+    .preview-frame{position:relative;border:1px solid rgba(255,47,146,.26);border-radius:10px;overflow:hidden;background:#000}
+    .preview-frame img{width:100%;height:auto;display:block}
+    .preview-badge{position:absolute;left:7px;top:7px;font-size:8px;font-weight:700;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.68);border:1px solid rgba(255,47,146,.45);border-radius:4px;padding:3px 6px;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+    .preview-arrow{position:absolute;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.62);color:#fff;font:400 20px/1 "Segoe UI",sans-serif;display:grid;place-items:center;cursor:pointer;z-index:2;transition:background .18s,border-color .18s}
+    .preview-arrow:hover{background:rgba(255,47,146,.28);border-color:#ff2f92}
+    .preview-arrow.prev{left:8px}
+    .preview-arrow.next{right:8px}
+    .preview-frame img{cursor:zoom-in}
+    .shot-lock{overflow:hidden}
+    .shot-lightbox{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:20px}
+    .shot-lightbox-bg{position:absolute;inset:0;background:rgba(3,2,6,.93);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+    .shot-lightbox img{position:relative;z-index:1;width:auto;height:auto;max-width:96vw;max-height:92vh;object-fit:contain;background:#000;border:1px solid rgba(255,47,146,.38);box-shadow:0 0 60px rgba(255,47,146,.18),0 30px 80px rgba(0,0,0,.8)}
+    .shot-lightbox-arrow{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.65);color:#fff;font:400 24px/1 "Segoe UI",sans-serif;display:grid;place-items:center;cursor:pointer;transition:background .18s,border-color .18s}
+    .shot-lightbox-arrow:hover{background:rgba(255,47,146,.28);border-color:#ff2f92}
+    .shot-lightbox-arrow.prev{left:20px}
+    .shot-lightbox-arrow.next{right:20px}
+    .shot-lightbox-close{position:absolute;z-index:2;top:18px;right:20px;width:34px;height:34px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.6);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+    .shot-lightbox-close:hover{border-color:#ff2f92;background:rgba(255,47,146,.2)}
+    .feature-card{min-width:0;padding:1px 0}
+    .feature-title{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#f4f0fb;margin-bottom:5px}
+    .feature-tree{display:grid;gap:4px}
+    .ftab{border:1px solid rgba(255,255,255,.07);border-radius:7px;background:rgba(255,255,255,.015);overflow:hidden}
+    .ftab summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;font-size:11.5px;font-weight:700;letter-spacing:.06em;color:#f4f0fb;cursor:pointer;user-select:none}
+    .ftab summary::-webkit-details-marker{display:none}
+    .ftab summary::after{content:"+";color:#ff2f92;font-size:13px;font-weight:700}
+    .ftab[open] summary::after{content:"\25BE"}
+    .ftab[open]{border-color:rgba(255,47,146,.28);background:rgba(255,47,146,.04)}
+    .ftab-body{padding:0 9px 8px}
+    .fsection{margin-top:6px}
+    .fsection-name{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#ff9acb;margin-bottom:1px}
+    .fopts{font-size:9px;line-height:1.5;color:#a99ebb}
+    @media (max-width:720px){.product-showcase{margin-top:14px}.cheat-showcase{margin-top:14px;padding:10px}.showcase-sub{display:none}.showcase-grid{grid-template-columns:1fr}.product-row{gap:10px;flex-wrap:wrap}.product-card{width:128px;flex-basis:128px}.product-art{width:128px;height:157px}.ftab summary{font-size:10.5px;padding:6px 8px}.fopts{font-size:8.5px}}
+    @keyframes authShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+    .auth-shake{animation:authShake .45s ease-in-out}
+  </style>
+</head>
+<body>
+  <script>
+    (function () {
+      var m = Math.random() < 0.5 ? "matrix" : "space";
+      document.body.setAttribute("data-mode", m);
+      if (m === "matrix") document.body.classList.add("matrix");
+    })();
+  </script>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="spotlight" id="spotlight" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main class="screen">
+    <div class="logo-wrap">
+      <span class="orbit" aria-hidden="true"></span>
+      <img class="logo" src="assets/logo-hero.png" alt="303">
+    </div>
+
+    <h1>303 <span>LOADER</span></h1>
+
+    <section class="welcome-hero hidden" id="welcomeHero" aria-live="polite">
+      <div class="welcome-kicker">303 Account</div>
+      <h2 class="welcome-name">Welcome <span id="welcomeName"></span></h2>
+      <div class="welcome-line"></div>
+    </section>
+
+    <a class="download" id="downloadBtn" href="#" download>
+      <span>DOWNLOAD</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <p class="file-note">303.exe &middot; Windows 10/11</p>
+    <div class="license-gate" id="licenseGate">
+      <input id="downloadKey" type="text" placeholder="License key (303-XXXXXXXX or 303LIC1...)" autocomplete="off" spellcheck="false">
+      <div id="downloadMsg">Create an account, log in and enter your license key to download.</div>
+    </div>
+
+    <a class="buy-license" href="https://discord.gg/VgUWgxAkTt" target="_blank" rel="noopener">
+      <span>To buy a cheat license, join our</span>
+      <b>Discord</b>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7m0 0H9m8 0v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+
+    <div class="loader-meta" aria-label="Loader information">
+      <div class="loader-meta-title" id="loaderName">303 Loader</div>
+      <div class="loader-meta-row"><span>Last update</span><b id="loaderUpdated">2026-12-29 21:56</b></div>
+      <div class="loader-meta-row"><span>Version</span><b id="loaderVersion">2.64.98</b></div>
+      <div class="loader-meta-row cheat-status-head"><span>Cheat Status</span></div>
+      <div class="loader-meta-row cheat-status-row"><span>CS2 Internal</span><b class="ok status-right"><span>Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
+      <div class="loader-meta-row cheat-status-row"><span>Rob Run External</span><b class="ok status-right"><span>Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
+      <div class="loader-meta-row cheat-status-row"><span>Sea of Thieves Skinchanger</span><b class="ok status-right"><span>Undetected</span><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" style="filter:drop-shadow(0 0 4px rgba(94,226,154,.55))"><path d="M12 2.4 20 5.4v6.3c0 4.6-3.2 8.5-8 9.9-4.8-1.4-8-5.3-8-9.9V5.4l8-3z" fill="#5ee29a"/></svg></b></div>
+    </div>
+
+    <section class="product-showcase" aria-label="303 products">
+      <div class="product-head">
+        <div class="product-head-title">303 products</div>
+      </div>
+      <div class="product-row">
+        <button class="product-card" id="cs2Card" type="button" aria-expanded="false" aria-controls="cheatShowcase">
+          <div class="product-art"><img src="assets/cheat-preview/cs2-internal.jpg" alt="CS2 Internal"></div>
+          <div class="product-name">CS2 INTERNAL</div>
+          <span class="product-status">Available</span>
+        </button>
+        <button class="product-card" id="robrunCard" type="button" aria-expanded="false" aria-controls="robrunShowcase">
+          <div class="product-art"><img src="assets/cheat-preview/robrun-cover.jpg" alt="Rob Run External"></div>
+          <div class="product-name">ROB RUN External</div>
+          <span class="product-status">Available</span>
+        </button>
+        <button class="product-card" id="sotCard" type="button" aria-expanded="false" aria-controls="sotShowcase">
+          <div class="product-art"><span class="product-tag" title="Local changes only - no gameplay advantage">Light</span><img src="assets/cheat-preview/sot-external.jpg?v=3" alt="Sea of Thieves Skinchanger"></div>
+          <div class="product-name">SEA OF THIEVES Skinchanger</div>
+          <span class="product-status">Undetected</span>
+        </button>
+      </div>
+      <div class="product-more">More coming soon...</div>
+    </section>
+
+    <section class="cheat-showcase hidden" id="cheatShowcase" aria-label="CS2 Internal preview and features">
+      <div class="showcase-head">
+        <div class="showcase-id">
+          <img src="assets/logo-mark.png" alt="303">
+          <div>
+            <div class="showcase-name">303 CS2 INTERNAL</div>
+          </div>
+        </div>
+        <span class="showcase-tag">PREVIEW</span>
+      </div>
+      <div class="showcase-grid">
+        <div class="preview-card">
+          <div class="preview-frame">
+            <img id="previewShot" src="assets/cheat-preview/menu-visuals.jpg" alt="303 cheat Visuals menu preview" width="1280" height="1024" loading="lazy">
+            <button class="preview-arrow prev" id="previewPrev" type="button" aria-label="Previous picture">&#8249;</button>
+            <button class="preview-arrow next" id="previewNext" type="button" aria-label="Next picture">&#8250;</button>
+            <span class="preview-badge">GAMEPLAY PICTURES</span>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-title">Features</div>
+          <div class="feature-tree">
+            <details class="ftab">
+              <summary>Skins</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Cases</div><div class="fopts">Case opening with real odds &middot; custom odds per grade &middot; random float &middot; random wear &middot; random seed &middot; StatTrak &middot; with keys &middot; Keys Only &middot; Next Drop picker (this case / knives &amp; gloves / all skins) with StatTrak &middot; Contents &middot; How to open</div></div>
+                <div class="fsection"><div class="fsection-name">Add items</div><div class="fopts">Guns: pistols, rifles, sniper rifles, SMGs, shotguns, machine guns, equipment &middot; knives &middot; gloves &middot; agents &middot; stickers &middot; patches &middot; graffiti &middot; charms incl. Major highlight clips &middot; music kits &middot; pins &amp; coins &middot; pets: chickens, chicken eggs, chicken feed &middot; tools: Storage Unit, Name Tag, StatTrak Swap Tool, Charm Detachment Pack &middot; StatTrak: custom count or count my real kills &middot; Souvenir &middot; random float / wear / seed &middot; custom name tag &middot; 3D preview &middot; A-Z / Rarity sort</div></div>
+                <div class="fsection"><div class="fsection-name">Inventory</div><div class="fopts">All / Knives / Pistols / Rifles / SMGs filters with counts &middot; search your items &middot; click to inspect &middot; Ctrl+click multi-select &middot; Shift+click range &middot; Delete removes selection &middot; Esc clears selection &middot; Clear all with confirmation &middot; Equip on T or CT / Both sides &middot; Take off &middot; Remove from inventory &middot; 3D preview</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Legit Bot</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Aimbot</div><div class="fopts">Per-weapon profiles with weapon hotbar and OTHER fallback &middot; Enable Aimbot with shared hold key &middot; Hitbox selection: Manual or Automatic &middot; head / chest / stomach / arms / legs &middot; FOV mode: Idle or Dynamic (Zero speed FOV / Max speed FOV) &middot; FOV (0.5&ndash;72.8&deg;) &middot; Visible check &middot; Prediction with Pred ticks (0&ndash;8) &middot; Smooth factor (0&ndash;10) &middot; Humanize Aimbot with Humanize strength &middot; Show FOV circle with colour/RGB</div></div>
+                <div class="fsection"><div class="fsection-name">Triggerbot</div><div class="fopts">Enable Triggerbot &middot; shared hold key &middot; Always on &middot; Delay (0&ndash;500 ms)</div></div>
+                <div class="fsection"><div class="fsection-name">Recoil control (RCS)</div><div class="fopts">Enable RCS &middot; Power &middot; Vertical &middot; Horizontal &middot; Dynamic (mag curve) with Curve &middot; Smoothing &middot; stored per weapon</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Rage Bot</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Main</div><div class="fopts">Weapon group bar: Global, AWP, Auto, Scout, Deagle, Revolver, Pistol &middot; Enabled &middot; Zeusbot &middot; Knifebot &middot; Show aimpoints &middot; Silent aim &middot; Automatic fire &middot; Aim through walls &middot; Double precision &middot; Prepare revolver &middot; Field of view (0&ndash;180&deg;)</div></div>
+                <div class="fsection"><div class="fsection-name">Selection</div><div class="fopts">Target: Damage / Distance / FOV / Health &middot; Hitboxes: head, chest, stomach, arms, legs, feet &middot; Force body aim &middot; Multipoint with head/body scale &middot; Hit chance (0&ndash;100%) &middot; Strict hitchance &middot; Automatic scope &middot; Auto stop: Early / Between shots / In air / On land &middot; Minimum damage (1&ndash;200)</div></div>
+                <div class="fsection"><div class="fsection-name">Other</div><div class="fopts">History with Extended backtrack &middot; Extrapolation with Maximum ticks (1&ndash;8) &middot; Delay shot with Ticks (1&ndash;16) &middot; Remove recoil &middot; Duck peek assist</div></div>
+                <div class="fsection"><div class="fsection-name">Anti-Aim</div><div class="fopts">Enable &middot; At targets &middot; Pitch: None / Down / Up &middot; Yaw: Forward / Backward &middot; Auto correction + Yaw offset &middot; Spinbot with Spin speed (0&ndash;180&deg;)</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Visuals</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">ESP</div><div class="fopts">Enable ESP &middot; ESP add-ons: Health (Side / Bottom), HP number (Side / Down), Distance, Look direction, Names, Armor (Side / Down), Flags, Weapon, Teammates, Flashed label, Scoped label &middot; Boxes: Corner box, 3D boxes, Box background with Box bg alpha, Box thickness, enemy/team colours + RGB &middot; Skeleton: Enable skeleton head, colour/RGB, Skeleton thickness &middot; Tracers: Bottom / Top origin, colour &middot; Off-screen arrows: colour/RGB &middot; Sound ESP: Beep range (5&ndash;80 m), Beep volume</div></div>
+                <div class="fsection"><div class="fsection-name">World ESP</div><div class="fopts">Bomb ESP (position, site A/B, timer, defuse status) &middot; Gun ESP &middot; Grenade ESP (CS2 icons and distance) &middot; colour/RGB per element</div></div>
+                <div class="fsection"><div class="fsection-name">Removals</div><div class="fopts">No flash &middot; No smoke &middot; Scope remove with Remove all / Classic / Dynamic styles and colour/RGB</div></div>
+                <div class="fsection"><div class="fsection-name">Player chams</div><div class="fopts">Enable chams &middot; Enemy chams with colour/RGB, material and Change visible &middot; Local player chams &middot; Gun chams &middot; Viewmodel chams &middot; Viewmodel gun chams &middot; Materials: Animated, Ghost, Solar, Rim, Latex &middot; Opacity / Glow / Rim / Falloff</div></div>
+                <div class="fsection"><div class="fsection-name">Hit feedback</div><div class="fopts">Hitmarker with 3D hitmarker (world), Damage numbers and 3D duration &middot; Hit sound &middot; Bullet color with Duration &middot; Bullet tracers with Duration</div></div>
+                <div class="fsection"><div class="fsection-name">Player extras</div><div class="fopts">Kill sparks with colour/RGB &middot; Kill animation with Intensity, Duration, Sound and Volume &middot; 2D kill animation with colour, Intensity and Duration</div></div>
+                <div class="fsection"><div class="fsection-name">Player</div><div class="fopts">Custom characters with search and 3D previews &middot; T/CT side chips &middot; Enable custom model &middot; Custom model path &middot; Model preview</div></div>
+                <div class="fsection"><div class="fsection-name">World</div><div class="fopts">World enable &middot; Modulate Light / Skybox / Sun / Clouds with colour/RGB &middot; Weather: Stars / Snow / Ash with colour, Density, Speed, Size and Direction &middot; Model Wetness: Coverage, Speed &middot; Bloom: Intensity &middot; Gamma: Value &middot; Depth Of Field: Near / Far &middot; Fullbright: colour &middot; Exposure (0&ndash;300%) &middot; Removals: 3D Skybox, 2D Skybox, Lighting</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Movement</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Advanced movement</div><div class="fopts">Bunnyhop &middot; Jump bug &middot; Fast stop &middot; Auto strafer &middot; Fast ladder &middot; Leg movement &middot; Show speed</div></div>
+                <div class="fsection"><div class="fsection-name">Safety</div><div class="fopts">Live FPS counter &middot; recommends an external FPS cap (RTSS / driver) for sub-tick stability</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Misc</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Game extras</div><div class="fopts">Auto accept &middot; Spectator list &middot; Wallbang indicator with Circle / Square shape &middot; Your crosshair on snipers (AWP, SSG 08, SCAR-20, G3SG1) &middot; Enable Kill Say with custom Message (500 ms rate limit)</div></div>
+                <div class="fsection"><div class="fsection-name">FOV changer</div><div class="fopts">Key-toggle FOV changer (shared bind) &middot; FOV (60&ndash;150&deg;) &middot; ignored while scoped</div></div>
+                <div class="fsection"><div class="fsection-name">Third person</div><div class="fopts">Enable &middot; hotkey &middot; Distance (30&ndash;250) &middot; Side (-150 to +150) &middot; Height (-150 to +150)</div></div>
+                <div class="fsection"><div class="fsection-name">Hand position</div><div class="fopts">Enable &middot; X / Y / Z offsets within the game's viewmodel range</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Configs</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Save config</div><div class="fopts">Name field &middot; Save config &middot; stores aimbot, rage, visuals, world, movement, third person and viewmodel settings &middot; skins untouched</div></div>
+                <div class="fsection"><div class="fsection-name">Custom config</div><div class="fopts">Add custom config (JSON file picker) &middot; Share config (saves JSON to Desktop)</div></div>
+                <div class="fsection"><div class="fsection-name">On inject</div><div class="fopts">Load last config &middot; shows last config name</div></div>
+                <div class="fsection"><div class="fsection-name">My configs</div><div class="fopts">Load &middot; Update (overwrite with current settings) &middot; Delete with confirmation &middot; active config highlight</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Settings</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Size</div><div class="fopts">Menu scale (0.5&ndash;2.0x) &middot; Reset size &middot; Center</div></div>
+                <div class="fsection"><div class="fsection-name">Streamproof</div><div class="fopts">Streamproof ESP (separate capture-excluded window; needs Windows 10 2004+ and fullscreen windowed)</div></div>
+                <div class="fsection"><div class="fsection-name">Menu</div><div class="fopts">Menu key bind &middot; Menu animation &middot; Show profile &middot; Watermark / FPS &middot; Tabs layout: Horizontal / Vertical &middot; Tabs position: Top/Bottom or Left/Right &middot; Menu colour &middot; RGB - the colours go round with RGB cycle speed &middot; Animated background: Snow / Stars / Matrix with Density &middot; Open data folder</div></div>
+                <div class="fsection"><div class="fsection-name">Visual FX &amp; Sounds</div><div class="fopts">Click sounds &middot; Volume</div></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cheat-showcase hidden" id="robrunShowcase" aria-label="Rob Run External features">
+      <div class="showcase-head">
+        <div class="showcase-id">
+          <img src="assets/logo-mark.png" alt="303">
+          <div>
+            <div class="showcase-name">303 ROB RUN External</div>
+          </div>
+        </div>
+        <span class="showcase-tag">FEATURES</span>
+      </div>
+      <div class="showcase-grid single">
+        <div class="feature-card">
+          <div class="feature-title">Features</div>
+          <div class="feature-tree">
+            <details class="ftab">
+              <summary>Skins</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Inventory Changer</div><div class="fopts">244 selectable cosmetic skins from a 389-entry catalog &middot; Collection and Catalog views &middot; Browse skins tile &middot; saved collection &middot; weapon skins remembered for each weapon model &middot; gun skins apply only to your own character (other players keep their own finishes)</div></div>
+                <div class="fsection"><div class="fsection-name">Gender detection</div><div class="fopts">Live character gender detection with Male / Female badge &middot; badge stays hidden while detecting &middot; female outfit, mask, head and hair icons are shown automatically for female characters &middot; selections map to the female variants at runtime</div></div>
+                <div class="fsection"><div class="fsection-name">Catalog groups</div><div class="fopts">All &middot; Clothes &middot; Character &middot; Bags &middot; Masks &middot; Guns &middot; Pins &middot; Cars (temporarily disabled - work in progress)</div></div>
+                <div class="fsection"><div class="fsection-name">Filters &amp; search</div><div class="fopts">Category filter &middot; model / variant filter &middot; search with clear button and Esc &middot; rarity-coloured cards with cosmetic previews</div></div>
+                <div class="fsection"><div class="fsection-name">Item settings</div><div class="fopts">Preview &middot; category &middot; model / variant &middot; rarity &middot; live apply status &middot; Save selection &middot; Add to inventory / Change &middot; Reset skin &middot; remove from collection &middot; right-click item to inspect</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Aimbot</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Activation</div><div class="fopts">Aim assist toggle &middot; keybind capture &middot; type: Always on / Hold / Toggle &middot; Draw FOV circle &middot; right-click row or gear opens bind settings</div></div>
+                <div class="fsection"><div class="fsection-name">Targeting</div><div class="fopts">Visible only &middot; Closest target first &middot; Target line &middot; Aim path &middot; Bone circle</div></div>
+                <div class="fsection"><div class="fsection-name">Target filters</div><div class="fopts">Ignore downed &middot; Ignore civilians &amp; citizens &middot; Ignore police &middot; Ignore clan members &middot; Ignore police coworkers &middot; Ignore team members &middot; Ignore party members</div></div>
+                <div class="fsection"><div class="fsection-name">Target group</div><div class="fopts">Auto bone &middot; Head &middot; Body &middot; Arms &middot; Hands &amp; fingers &middot; Legs &middot; Feet &amp; toes &middot; per-region selection chance sliders (total 100%) &middot; Switch interval (80&ndash;1000 ms)</div></div>
+                <div class="fsection"><div class="fsection-name">Control</div><div class="fopts">FOV radius (30&ndash;600 px) &middot; Smoothing (0&ndash;100) &middot; Humanize aim &middot; Humanize strength (0&ndash;100%) &middot; Aim range (0&ndash;1000 m) &middot; Lead prediction &middot; Lead time (0&ndash;250 ms) &middot; Switch delay (0&ndash;500 ms)</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Silent aim</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Activation</div><div class="fopts">Enabled toggle &middot; keybind capture &middot; type: Always on / Hold / Toggle &middot; Draw FOV circle &middot; right-click row or gear opens bind settings</div></div>
+                <div class="fsection"><div class="fsection-name">Targeting</div><div class="fopts">Visible only &middot; Closest target first &middot; Target line &middot; Aim path &middot; Bone circle</div></div>
+                <div class="fsection"><div class="fsection-name">Target filters</div><div class="fopts">Ignore downed &middot; Ignore civilians &amp; citizens &middot; Ignore police &middot; Ignore clan members &middot; Ignore police coworkers &middot; Ignore team members &middot; Ignore party members</div></div>
+                <div class="fsection"><div class="fsection-name">Target group</div><div class="fopts">Auto bone &middot; Head &middot; Body &middot; Arms &middot; Hands &amp; fingers &middot; Legs &middot; Feet &amp; toes &middot; per-region selection chance sliders (total 100%) &middot; Switch interval (80&ndash;1000 ms)</div></div>
+                <div class="fsection"><div class="fsection-name">Control</div><div class="fopts">FOV radius (30&ndash;600 px) &middot; Aim range (0&ndash;1000 m) &middot; Lead prediction &middot; Lead time (0&ndash;250 ms) &middot; Switch delay (0&ndash;500 ms)</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Visuals</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Player visuals</div><div class="fopts">Enabled &middot; Boxes &middot; Tracers &middot; Arrows &middot; Health &middot; Skeleton &middot; Chams &middot; Names &middot; Weapon icon &middot; Distance &middot; Armor &middot; Head dot &middot; Status flags &middot; every row has per-element settings</div></div>
+                <div class="fsection"><div class="fsection-name">ESP tracking</div><div class="fopts">1:1 live rendered-pose tracking &middot; boxes, head marker, skeleton and chams share the same live character pose &middot; no spring lag or double smoothing &middot; no motion/aim hold delay &middot; fallback players extrapolate directly from the last replicated transform</div></div>
+                <div class="fsection"><div class="fsection-name">Enabled options</div><div class="fopts">ESP range (0&ndash;40,000 m) &middot; Show own character &middot; Clan members &middot; Police coworkers &middot; Ignore downed &middot; Ignore team members &middot; Ignore party members &middot; Ignore civilians &amp; citizens &middot; Ignore police</div></div>
+                <div class="fsection"><div class="fsection-name">Boxes &amp; tracers</div><div class="fopts">Box style: Corners / Full box &middot; Box range (0&ndash;200,000 m) &middot; Fill opacity (0&ndash;50%) &middot; Box line width (1&ndash;4 px) &middot; Tracer origin: Bottom (up) / Top (down) &middot; Tracer thickness (1&ndash;4 px)</div></div>
+                <div class="fsection"><div class="fsection-name">Health, skeleton &amp; arrows</div><div class="fopts">Health display: Number / Bar / Bar + number &middot; Skeleton range (0&ndash;200,000 m) &middot; Skeleton thickness (1&ndash;4 px) &middot; Arrow range (0&ndash;200,000 m) &middot; Arrow size (50&ndash;200%)</div></div>
+                <div class="fsection"><div class="fsection-name">Labels &amp; markers</div><div class="fopts">Names / Distance / Armor / Status flags: All label sizes (75&ndash;150%), Background opacity (0&ndash;100%) &middot; Weapon icon size (50&ndash;150%) &middot; Head dot: Dot / Ring &middot; Status flags: Crouching flag</div></div>
+                <div class="fsection"><div class="fsection-name">Chams</div><div class="fopts">Materials: Galaxy, Neon, Chrome, Hologram, Lava, Ice, Glass, Rainbow, Matrix, Scanline &middot; Glow &middot; Rim &middot; Through walls &middot; Glow when aimed &middot; Aim glow width / pulse / brightness</div></div>
+                <div class="fsection"><div class="fsection-name">Preview</div><div class="fopts">Live character preview &middot; right-drag rotate &middot; double right-click reset &middot; name, distance, weapon icon, health and armor overlays</div></div>
+                <div class="fsection"><div class="fsection-name">Colors</div><div class="fopts">Roles (Police, Robbers, Citizens, Civilians; visible + occluded) &middot; Relationships (Clan members, Police coworkers, Party members; visible + occluded) &middot; Markers (Default marker, Downed marker) &middot; Player labels (Name &amp; status, Weapon, Distance, Armor, Health) &middot; Reticle (Aim circle, Crosshair, Aim glow) &middot; HSV field + hue slider + editable HEX picker</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Crosshair</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Crosshair editor</div><div class="fopts">Enabled &middot; Disable game crosshair &middot; Style: Cross, Dot, Circle, Cross + circle &middot; Color &middot; Length (2&ndash;40 px) &middot; Thickness (1&ndash;10 px)</div></div>
+                <div class="fsection"><div class="fsection-name">Shape</div><div class="fopts">Gap (0&ndash;30 px) &middot; Center dot &middot; Dot size (1&ndash;8 px) &middot; Outline &middot; Outline thickness (1&ndash;5 px)</div></div>
+                <div class="fsection"><div class="fsection-name">Glow &amp; preview</div><div class="fopts">Glow toggle &middot; Glow amount (0&ndash;100%) &middot; soft halo strength around the entire reticle &middot; live preview with changes applying immediately</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>World</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Radar</div><div class="fopts">Show radar &middot; Include world markers &middot; Radar range (25&ndash;500 m)</div></div>
+                <div class="fsection"><div class="fsection-name">World markers</div><div class="fopts">Containers &middot; Doors &middot; Dropped loot &middot; Vehicle loot &middot; Loose loot &middot; Loot nodes &middot; Vehicle markers &middot; Vehicle occupants</div></div>
+                <div class="fsection"><div class="fsection-name">Loot rarity</div><div class="fopts">No rarity &middot; Common &middot; Uncommon &middot; Rare &middot; Epic &middot; Legendary &middot; Exotic</div></div>
+                <div class="fsection"><div class="fsection-name">Instant Loot</div><div class="fopts">Instant Loot toggle</div></div>
+                <div class="fsection"><div class="fsection-name">Cash on tables</div><div class="fopts">Show cash &middot; Show amount &middot; Show distance &middot; Marker style: Box / Cornered box / Icon &middot; Money notification (enemy cash sales with player and sell point) &middot; Cash range (25&ndash;1000 m)</div></div>
+                <div class="fsection"><div class="fsection-name">Camera ESP</div><div class="fopts">Show cameras &middot; Hide broken cameras &middot; Detection zones &middot; Show alarm boxes &middot; Camera range (25&ndash;1000 m) &middot; Zone range (5&ndash;150 m) &middot; Alarm range (25&ndash;1000 m)</div></div>
+                <div class="fsection"><div class="fsection-name">Auto Loot</div><div class="fopts">Enabled &middot; Epic &middot; Legendary &middot; Cash &middot; Pickup range (0.50&ndash;2.50 m) &middot; live state and collected counter &middot; Auto Armor: Replace broken armor &middot; live state and replaced counter</div></div>
+                <div class="fsection"><div class="fsection-name">Freecam</div><div class="fopts">Enable freecam &middot; Enable bind (default F6) &middot; Flight speed (1&ndash;50 m/s) &middot; Mouse sensitivity (0.20&ndash;3.00x) &middot; WASD move &middot; Space / Ctrl up / down &middot; Shift fast / Alt slow &middot; Mouse look &middot; live status &middot; bind toggles freecam, Esc clears it</div></div>
+                <div class="fsection"><div class="fsection-name">World visuals</div><div class="fopts">Lighting &amp; fog: Remove fog, Fog density (0&ndash;200%), Fullbright, Ambient light (50&ndash;250%), Time of day (Default / Daylight / Sunset / Night) &middot; Camera: Camera FOV override, World FOV (60&ndash;130 deg) &middot; Custom sky: Default, Galaxy, Aurora, Sunset, Golden Hour, Blood Moon, Void, Twilight</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Items</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Collection &amp; catalog</div><div class="fopts">Collection and Catalog views &middot; Browse catalog tile &middot; Esc returns to collection &middot; card toggles &middot; remove from collection &middot; rarity group cards with preview icons</div></div>
+                <div class="fsection"><div class="fsection-name">Filters &amp; search</div><div class="fopts">Category: All, Cargo, Weapons, Ammo, Equipment, Medicine, Tools &amp; keys, Valuables, Buildings, Upgrades, Other, Groups &middot; subtype filter &middot; rarity filter (No rarity, Common, Uncommon, Rare, Epic, Legendary, Exotic) &middot; Search items by name or id</div></div>
+                <div class="fsection"><div class="fsection-name">Selection</div><div class="fopts">Selection menu: Select visible &middot; Clear visible &middot; Clear collection</div></div>
+                <div class="fsection"><div class="fsection-name">Item visuals</div><div class="fopts">Enabled: Max distance (25&ndash;1000 m), Bag range (25&ndash;1000 m), Rarity colors &middot; Boxes: Style (Corners / Full box), Fill opacity (0&ndash;50%), Line width (1&ndash;4 px), Box color &middot; Names: Name color, Label size (75&ndash;150%), Background opacity (0&ndash;100%) &middot; Distance: Distance color &middot; Icons: Icon size (50&ndash;150%)</div></div>
+                <div class="fsection"><div class="fsection-name">Preview</div><div class="fopts">Choose from collected cargo or items &middot; 2D icon / 3D model preview &middot; right-drag to rotate &middot; live ESP overlay preview with boxes, names, distance and icons</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Misc</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">World &amp; weapon</div><div class="fopts">Instant Loot &middot; No recoil</div></div>
+                <div class="fsection"><div class="fsection-name">Graphics</div><div class="fopts">ROB RUN Vibrant Colors &middot; Potato Graphics</div></div>
+                <div class="fsection"><div class="fsection-name">Notifications</div><div class="fopts">Kill notifications &middot; Down notifications &middot; Notification sound</div></div>
+                <div class="fsection"><div class="fsection-name">Server list</div><div class="fopts">Show on screen &middot; live player count &middot; two-column player list on the left side of the screen &middot; role-coloured names &middot; (you) marker</div></div>
+                <div class="fsection"><div class="fsection-name">Daily statistics</div><div class="fopts">Kills &middot; Deaths &middot; Earned money &middot; today's totals reset daily at 00:00</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Configs</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Profiles</div><div class="fopts">Search configs &middot; New config &middot; built-in configuration &middot; created / last used dates &middot; Loaded / Unloaded status &middot; active profile highlight</div></div>
+                <div class="fsection"><div class="fsection-name">Add config</div><div class="fopts">Create new &middot; From this PC (shared JSON) &middot; config name (1&ndash;32 letters, numbers, spaces, - or _) &middot; Load after creation</div></div>
+                <div class="fsection"><div class="fsection-name">Actions</div><div class="fopts">Load &middot; Save &middot; Share (export JSON) &middot; Delete &middot; import shared JSON from PC</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Settings</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Interface</div><div class="fopts">Animated background &middot; Reduced motion &middot; Streamproof &middot; Watermark &middot; Unload</div></div>
+                <div class="fsection"><div class="fsection-name">Menu key</div><div class="fopts">Shared with the loader - every cheat opens with this button &middot; click to rebind</div></div>
+                <div class="fsection"><div class="fsection-name">Menu appearance</div><div class="fopts">Menu color picker (HSV field, hue slider, editable HEX) &middot; menu color applies across menu and HUD &middot; Reset menu color &middot; Menu font (menu and ESP text)</div></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cheat-showcase hidden" id="sotShowcase" aria-label="Sea of Thieves Skinchanger features">
+      <div class="showcase-head">
+        <div class="showcase-id">
+          <img src="assets/logo-mark.png" alt="303">
+          <div>
+            <div class="showcase-name">303 SEA OF THIEVES SKINCHANGER</div>
+          </div>
+        </div>
+        <span class="showcase-tag">FEATURES</span>
+      </div>
+      <div class="light-info">
+        <span class="product-tag">Light</span>
+        <p><b>Light</b> is a 303 cheat that only makes local changes and modifies the game for better looks and a better gaming experience. It gives no advantage at all.</p>
+      </div>
+      <div class="showcase-grid single">
+        <div class="feature-card">
+          <div class="feature-title">Features</div>
+          <div class="feature-tree">
+            <details class="ftab">
+              <summary>Misc</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Field of View</div><div class="fopts">Enable FOV Changer &middot; FOV Changer slider (10&ndash;160) &middot; Zoom Amount (-100% to +100%: + stronger, - weaker, 0 = native aim zoom) &middot; NO ZOOM (keeps the configured FOV while aiming; spyglass zoom is unchanged) &middot; Same Zoom Sensitivity (keeps aim/zoom sensitivity the same as before zooming)</div></div>
+                <div class="fsection"><div class="fsection-name">Hit Marker</div><div class="fopts">Old Hitmarker &middot; disables the current in-game hitmarkers and plays the same classic old white hitmarker on hits and kills</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>World</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Time of Day</div><div class="fopts">Always Day &middot; Freeze Time &middot; Hour slider (0.0&ndash;24.0 h) &middot; presets: Sunrise, Noon, Sunset, Midnight, Golden Hour</div></div>
+                <div class="fsection"><div class="fsection-name">Fog</div><div class="fopts">No Fog</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Crosshair</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Layout</div><div class="fopts">Enable Crosshair &middot; Style: Cross, Dot, Circle, Cross + Dot, X Cross &middot; Arm length / radius (1&ndash;30 px) &middot; Center gap (0&ndash;16 px) &middot; Thickness (1&ndash;6 px) &middot; Dot size (1&ndash;10 px) &middot; Outline &middot; Outline width (1&ndash;4 px)</div></div>
+                <div class="fsection"><div class="fsection-name">Preview</div><div class="fopts">Live preview of the configured crosshair</div></div>
+                <div class="fsection"><div class="fsection-name">Natural Glow</div><div class="fopts">Enable Glow &middot; Glow intensity (0&ndash;100%) &middot; Glow radius (1&ndash;18 px) &middot; Pulse animation</div></div>
+                <div class="fsection"><div class="fsection-name">Color &amp; Visibility</div><div class="fopts">Rainbow cycle &middot; Rainbow speed (0&ndash;100) &middot; Crosshair Color &middot; Opacity (20&ndash;100%)</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Skins</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Catalog</div><div class="fopts">4,714 skins &middot; 1,135 guns &middot; 2,360 clothes &middot; 1,219 items &middot; 4,688 unique icons extracted from the game's UI icon textures &middot; clean display names</div></div>
+                <div class="fsection"><div class="fsection-name">Guns (8 categories, 1,135 skins)</div><div class="fopts">Pistol &middot; Blunderbuss &middot; Eye of Reach &middot; Double Barrel &middot; Sword (339 cutlass, heavy sword and rapier skins) &middot; Grapple Gun &middot; Throwing Knives &middot; Blowpipe</div></div>
+                <div class="fsection"><div class="fsection-name">Clothes (25 categories, 2,360 skins)</div><div class="fopts">Hat &middot; Jacket &middot; Shirt &middot; Dress &middot; Trousers &middot; Boots &middot; Gloves &middot; Belt &middot; Beard &middot; Hair &middot; Eye Patch &middot; Hook &middot; Peg Leg &middot; Makeup &middot; Scars &middot; Tattoos &middot; Curse &middot; Costume &middot; Hand Left &middot; Hand Right &middot; Masks &middot; Skull &middot; Upper Body &middot; Lower Body &middot; Bone Color</div></div>
+                <div class="fsection"><div class="fsection-name">Items (13 categories, 1,219 skins)</div><div class="fopts">Bucket &middot; Compass &middot; Fishing Rod &middot; Pocket Watch &middot; Spyglass &middot; Lantern &middot; Shovel &middot; Speaking Trumpet &middot; Tankard &middot; Banjo &middot; Concertina &middot; Drum &middot; Hurdy-Gurdy</div></div>
+                <div class="fsection"><div class="fsection-name">Search &amp; navigation</div><div class="fopts">Guns / Clothes / Items tabs &middot; section-scoped search with Ctrl+F focus, Esc clear, clear button and hit count &middot; quick category strip (All + item types) with selected marker, mouse-wheel and arrow scrolling</div></div>
+                <div class="fsection"><div class="fsection-name">Favorites &amp; session presets</div><div class="fopts">Star or right-click a skin to favorite &middot; Favorites filter and count &middot; Favorites look &middot; session presets (in memory, up to 24): Capture, Apply, Delete &middot; Clear all skins &middot; Random look</div></div>
+                <div class="fsection"><div class="fsection-name">Grid &amp; application</div><div class="fopts">Item-type chooser cards with vanilla Sailor default covers &middot; selected skin replaces the category cover &middot; skin cards with icons and a Default card &middot; Use Default reset &middot; active skin count pill &middot; in-hand shortcut opens the currently held weapon / item category &middot; applies locally on the game thread through the embedded helper &middot; selections persist in skins_selected.txt and configs</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Config</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Profiles</div><div class="fopts">Profile name field &middot; Save &middot; saved profiles count &middot; Refresh &middot; click row to select name &middot; double-click to load &middot; AUTO badge on last used profile &middot; Load button &middot; click-twice delete confirmation</div></div>
+              </div>
+            </details>
+            <details class="ftab">
+              <summary>Settings</summary>
+              <div class="ftab-body">
+                <div class="fsection"><div class="fsection-name">Appearance</div><div class="fopts">Custom Menu Color &middot; Menu Opacity (50&ndash;100%) &middot; Menu Animations &middot; clean default profile: all options off, silver menu color, 65% opacity</div></div>
+                <div class="fsection"><div class="fsection-name">Menu Key</div><div class="fopts">Current key display &middot; Change Menu Key &middot; Press any key capture &middot; default INS &middot; shared with the loader</div></div>
+                <div class="fsection"><div class="fsection-name">Close Cheat</div><div class="fopts">Two-click confirmed Close Cheat &middot; clean unload restores fog, time of day, FOV and all game modifications</div></div>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="auth" id="auth" aria-label="Account">
+      <div class="auth-tabs">
+        <button type="button" id="authTabLogin" class="active">Log in</button>
+        <button type="button" id="authTabRegister">Create account</button>
+      </div>
+      <form id="authForm" autocomplete="on">
+        <input id="authNick" name="nickname" placeholder="Nickname" maxlength="20" autocomplete="username" required>
+        <input id="authPass" name="password" type="password" placeholder="Password" maxlength="64" autocomplete="current-password" required>
+        <input id="authPass2" name="password2" type="password" placeholder="Repeat password" maxlength="64" autocomplete="new-password" class="hidden">
+        <button type="submit" id="authSubmit">LOG IN</button>
+      </form>
+      <div id="authMsg" role="status"></div>
+    </section>
+
+    <p class="join">Join US!</p>
+
+    <a class="discord" href="https://discord.gg/VgUWgxAkTt" target="_blank" rel="noopener" aria-label="Join our Discord">
+      <img src="assets/discord.png" alt="Discord">
+    </a>
+  </main>
+
+  <div class="shot-lightbox hidden" id="shotLightbox" role="dialog" aria-modal="true" aria-label="Gameplay picture">
+    <div class="shot-lightbox-bg" id="shotLightboxBg"></div>
+    <button class="shot-lightbox-arrow prev" id="shotPrev" type="button" aria-label="Previous picture">&#8249;</button>
+    <img id="shotLightboxImg" src="assets/cheat-preview/menu-visuals.jpg" alt="303 gameplay picture">
+    <button class="shot-lightbox-arrow next" id="shotNext" type="button" aria-label="Next picture">&#8250;</button>
+    <button class="shot-lightbox-close" id="shotLightboxClose" type="button" aria-label="Close picture">&times;</button>
+  </div>
+
+      <div class="site-user hidden" id="siteUser">
+    <button class="user-btn" id="userBtn" type="button" aria-label="Account"><img id="userImg" alt=""><span id="userInitial">?</span></button>
+    <div class="user-menu hidden" id="userMenu">
+      <button id="menuAccount" type="button">Account</button>
+      <button id="menuLogout" type="button">Log out</button>
+    </div>
+  </div>
+
+  <div class="account-modal hidden" id="accountModal">
+    <div class="account-card">
+      <button class="account-close" id="accountClose" type="button" aria-label="Close">&times;</button>
+      <div class="account-head"><img id="accountImg" alt=""><div><b id="accountName"></b><div class="account-sub">303 account</div></div></div>
+      <div class="account-section-title">303 products</div>
+      <div class="product-box" id="accountProducts"></div>
+      <div class="account-section-title">Profile picture</div>
+      <input type="file" id="avatarFile" accept="image/*" class="hidden">
+      <button class="account-btn" id="avatarPick" type="button">CHANGE PICTURE</button>
+      <div class="account-sub" id="accountMsg" style="margin-top:8px"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var API = "https://303-accounts.vanta303.workers.dev";
+      var mode = "login";
+      var token = localStorage.getItem("303_token") || "";
+      var nickName = localStorage.getItem("303_nick") || "";
+
+      var auth = document.getElementById("auth");
+      var nick = document.getElementById("authNick");
+      var pass = document.getElementById("authPass");
+      var pass2 = document.getElementById("authPass2");
+      var submit = document.getElementById("authSubmit");
+      var msg = document.getElementById("authMsg");
+      var form = document.getElementById("authForm");
+
+      var siteUser = document.getElementById("siteUser");
+      var welcomeHero = document.getElementById("welcomeHero");
+      var welcomeName = document.getElementById("welcomeName");
+      var userBtn = document.getElementById("userBtn");
+      var userImg = document.getElementById("userImg");
+      var userInitial = document.getElementById("userInitial");
+      var userMenu = document.getElementById("userMenu");
+      var accountModal = document.getElementById("accountModal");
+      var accountImg = document.getElementById("accountImg");
+      var accountName = document.getElementById("accountName");
+      var accountProducts = document.getElementById("accountProducts");
+      var accountMsg = document.getElementById("accountMsg");
+      var avatarFile = document.getElementById("avatarFile");
+      var avatarPick = document.getElementById("avatarPick");
+      var downloadBtn = document.getElementById("downloadBtn");
+      var downloadKey = document.getElementById("downloadKey");
+      var downloadMsg = document.getElementById("downloadMsg");
+      var downloadBusy = false;
+      var loggedIn = false;
+
+      function esc(v) {
+        return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function show(text, kind) { msg.textContent = text; msg.className = kind || ""; }
+
+      function showAuth() {
+        loggedIn = false;
+        auth.classList.remove("hidden");
+        siteUser.classList.add("hidden");
+        welcomeHero.classList.add("hidden");
+        welcomeName.textContent = "";
+        accountModal.classList.add("hidden");
+      }
+
+      function setAvatar(imgEl, initialEl, data, name) {
+        if (data) {
+          imgEl.src = data;
+          imgEl.style.display = "block";
+          if (initialEl) initialEl.style.display = "none";
+        } else {
+          imgEl.removeAttribute("src");
+          imgEl.style.display = "none";
+          if (initialEl) {
+            initialEl.style.display = "block";
+            initialEl.textContent = String(name || "?").charAt(0).toUpperCase();
+          }
+        }
+      }
+
+      var productTimer = null;
+      var productDeadline = 0;
+      var productRefreshing = false;
+
+      function clearProductTimer() {
+        if (productTimer) { clearInterval(productTimer); productTimer = null; }
+      }
+
+      function stopProductTimer() {
+        clearProductTimer();
+        productDeadline = 0;
+      }
+
+      function formatTimeLeft(seconds) {
+        seconds = Math.max(0, Math.floor(seconds));
+        var d = Math.floor(seconds / 86400);
+        var h = Math.floor((seconds % 86400) / 3600);
+        var m = Math.floor((seconds % 3600) / 60);
+        var s = seconds % 60;
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        if (d > 0) return d + (d === 1 ? " day " : " days ") + h + "h " + pad(m) + "m " + pad(s) + "s";
+        if (h > 0) return h + "h " + pad(m) + "m " + pad(s) + "s";
+        if (m > 0) return m + "m " + pad(s) + "s";
+        return s + "s";
+      }
+
+      function tickProductTimer() {
+        if (!productDeadline) return;
+        var left = (productDeadline - Date.now()) / 1000;
+        var el = document.getElementById("productTimeLeft");
+        if (left <= 0) {
+          if (el) el.textContent = "expired";
+          stopProductTimer();
+          if (loggedIn && token && !productRefreshing) {
+            productRefreshing = true;
+            setTimeout(function () { productRefreshing = false; loadProfile(); }, 1200);
+          }
+          return;
+        }
+        if (el) el.textContent = formatTimeLeft(left);
+      }
+
+      function startProductTimer() {
+        clearProductTimer();
+        productTimer = setInterval(tickProductTimer, 1000);
+      }
+
+      function renderProducts(product) {
+        stopProductTimer();
+        if (!product) {
+          accountProducts.innerHTML = '<div class="product-name">No active product</div><div class="product-meta">Activate a key in the loader.</div>';
+          return;
+        }
+        var metaHtml;
+        if (product.active) {
+          if (product.expires) {
+            var remaining = (typeof product.remaining === "number")
+              ? product.remaining
+              : Math.max(0, product.expires - (product.serverNow || Math.floor(Date.now() / 1000)));
+            productDeadline = Date.now() + remaining * 1000;
+            metaHtml =
+              '<div class="product-meta product-active">Time left: <b id="productTimeLeft">' + esc(formatTimeLeft(remaining)) + '</b></div>' +
+              '<div class="product-meta">Active until ' + esc(new Date(product.expires * 1000).toLocaleString()) + '</div>';
+            startProductTimer();
+          } else {
+            metaHtml = '<div class="product-meta product-active">Lifetime license</div>';
+          }
+        } else {
+          metaHtml = '<div class="product-meta">Status: ' + esc(product.status) + '</div>';
+        }
+        accountProducts.innerHTML =
+          '<div class="product-name">' + esc(product.name) + '</div>' +
+          metaHtml +
+          '<div class="product-meta">Key: ' + esc(product.keyId) + '</div>';
+      }
+
+      function renderProfile(p) {
+        nickName = p.nickname;
+        localStorage.setItem("303_nick", nickName);
+        auth.classList.add("hidden");
+        siteUser.classList.remove("hidden");
+        welcomeHero.classList.remove("hidden");
+        welcomeName.textContent = nickName;
+        loggedIn = true;
+        setAvatar(userImg, userInitial, p.avatar, nickName);
+        setAvatar(accountImg, null, p.avatar, nickName);
+        accountName.textContent = nickName;
+        renderProducts(p.product);
+        if (p.product && p.product.keyId && !downloadKey.value.trim())
+          downloadKey.value = p.product.keyId;
+      }
+
+      function loadProfile() {
+        if (!token) { showAuth(); return; }
+        fetch(API + "/api/profile", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: token })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.ok) renderProfile(j);
+          else { token = ""; localStorage.removeItem("303_token"); showAuth(); }
+        }).catch(function () { showAuth(); });
+      }
+
+      function setMode(next, keepMsg) {
+        mode = next;
+        document.getElementById("authTabLogin").classList.toggle("active", next === "login");
+        document.getElementById("authTabRegister").classList.toggle("active", next === "register");
+        pass2.classList.toggle("hidden", next !== "register");
+        submit.textContent = next === "login" ? "LOG IN" : "CREATE ACCOUNT";
+        pass.setAttribute("autocomplete", next === "login" ? "current-password" : "new-password");
+        if (!keepMsg) show("", "");
+      }
+
+      document.getElementById("authTabLogin").onclick = function () { setMode("login"); };
+      document.getElementById("authTabRegister").onclick = function () { setMode("register"); };
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var n = nick.value.trim();
+        var p = pass.value;
+        if (!/^[A-Za-z0-9_]{3,20}$/.test(n)) { show("Nickname must be 3-20 letters, numbers or _", "bad"); return; }
+        if (p.length < 6) { show("Password must be at least 6 characters", "bad"); return; }
+        if (mode === "register" && p !== pass2.value) { show("Passwords do not match", "bad"); return; }
+
+        submit.disabled = true;
+        show(mode === "login" ? "Logging in..." : "Creating account...", "");
+
+        fetch(API + (mode === "login" ? "/api/login" : "/api/register"), {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nickname: n, password: p })
+        }).then(function (r) {
+          return r.json().then(function (j) { return { status: r.status, json: j }; });
+        }).then(function (res) {
+          submit.disabled = false;
+          if (res.json && res.json.ok) {
+            token = res.json.token;
+            nickName = res.json.nickname;
+            localStorage.setItem("303_token", token);
+            localStorage.setItem("303_nick", nickName);
+            form.reset();
+            loadProfile();
+          } else {
+            show((res.json && res.json.error) || "Something went wrong", "bad");
+          }
+        }).catch(function () {
+          submit.disabled = false;
+          show("Could not reach the server. Try again.", "bad");
+        });
+      });
+
+      userBtn.onclick = function (e) {
+        e.stopPropagation();
+        userMenu.classList.toggle("hidden");
+      };
+      document.addEventListener("click", function () { userMenu.classList.add("hidden"); });
+      document.getElementById("menuAccount").onclick = function () {
+        userMenu.classList.add("hidden");
+        accountModal.classList.remove("hidden");
+        loadProfile();
+      };
+      document.getElementById("menuLogout").onclick = function () {
+        token = "";
+        localStorage.removeItem("303_token");
+        localStorage.removeItem("303_nick");
+        location.reload();
+      };
+      document.getElementById("accountClose").onclick = function () { accountModal.classList.add("hidden"); };
+      accountModal.onclick = function (e) { if (e.target === accountModal) accountModal.classList.add("hidden"); };
+
+      avatarPick.onclick = function () { avatarFile.click(); };
+
+      function uploadAvatar(data) {
+        accountMsg.textContent = "Saving...";
+        fetch(API + "/api/avatar", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: token, avatar: data })
+        }).then(function (r) { return r.json(); }).then(function (j) {
+          if (j && j.ok) {
+            accountMsg.textContent = "Profile picture updated.";
+            setAvatar(userImg, userInitial, data, nickName);
+            setAvatar(accountImg, null, data, nickName);
+          } else {
+            accountMsg.textContent = (j && j.error) || "Could not update.";
+          }
+        }).catch(function () { accountMsg.textContent = "Could not reach the server."; });
+      }
+
+      avatarFile.onchange = function () {
+        var file = avatarFile.files && avatarFile.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var raw = reader.result;
+          if (file.type === "image/gif") {
+            if (raw.length > 580000) { accountMsg.textContent = "GIF is too large (max ~430 KB)."; return; }
+            uploadAvatar(raw);
+            return;
+          }
+          var img = new Image();
+          img.onload = function () {
+            var canvas = document.createElement("canvas");
+            canvas.width = 128;
+            canvas.height = 128;
+            var ctx = canvas.getContext("2d");
+            var scale = Math.max(128 / img.width, 128 / img.height);
+            var w = img.width * scale;
+            var h = img.height * scale;
+            ctx.drawImage(img, (128 - w) / 2, (128 - h) / 2, w, h);
+            uploadAvatar(canvas.toDataURL("image/png"));
+          };
+          img.src = raw;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      function setDownloadMsg(text, kind) {
+        downloadMsg.textContent = text;
+        downloadMsg.className = kind || "";
+      }
+
+      downloadBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (!loggedIn) {
+          setDownloadMsg("Create an account or log in to download.", "bad");
+          show("Create an account or log in to download.", "bad");
+          auth.classList.remove("auth-shake");
+          void auth.offsetWidth;
+          auth.classList.add("auth-shake");
+          auth.scrollIntoView({ behavior: "smooth", block: "center" });
+          nick.focus();
+          return;
+        }
+        if (downloadBusy) return;
+        var keyValue = downloadKey.value.trim();
+        if (!keyValue) {
+          setDownloadMsg("Enter your license key to download.", "bad");
+          downloadKey.focus();
+          return;
+        }
+        downloadBusy = true;
+        setDownloadMsg("Checking account and license...", "");
+        fetch(API + "/api/download", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: token, key: keyValue })
+        }).then(function (r) {
+          var ct = r.headers.get("content-type") || "";
+          if (!r.ok || ct.indexOf("application/json") === 0) {
+            return r.json().catch(function () { return {}; }).then(function (j) {
+              var err = (j && j.error) || "Download failed";
+              if (err === "license required") err = "License key required. Enter a valid key.";
+              if (err === "login required" || err === "account not found") err = "Log in or create an account first.";
+              if (err === "key belongs to another account") err = "This license key belongs to another account.";
+              if (err === "invalid key") err = "Invalid license key.";
+              if (err === "revoked" || err === "released") err = "This license key is no longer active.";
+              if (err === "expired" || err === "license expired") err = "This license key has expired.";
+              throw new Error(err);
+            });
+          }
+          return r.blob().then(function (blob) { return { blob: blob }; });
+        }).then(function (res) {
+          var url = URL.createObjectURL(res.blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "303.exe";
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+          downloadBusy = false;
+          setDownloadMsg("License verified. Download started.", "good");
+        }).catch(function (err) {
+          downloadBusy = false;
+          setDownloadMsg((err && err.message) || "Download failed.", "bad");
+        });
+      });
+      downloadKey.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); downloadBtn.click(); }
+      });
+
+      setMode("login");
+      if (token) loadProfile(); else showAuth();
+    })();
+  </script>
+  <script>
+    (function () {
+      var lightbox = document.getElementById("shotLightbox");
+      var lightboxImg = document.getElementById("shotLightboxImg");
+      var lightboxBg = document.getElementById("shotLightboxBg");
+      var lightboxClose = document.getElementById("shotLightboxClose");
+      var shotPrev = document.getElementById("shotPrev");
+      var shotNext = document.getElementById("shotNext");
+
+      var groups = [
+        {
+          card: document.getElementById("cs2Card"),
+          showcase: document.getElementById("cheatShowcase"),
+          shot: document.getElementById("previewShot"),
+          prev: document.getElementById("previewPrev"),
+          next: document.getElementById("previewNext"),
+          shots: [
+            { src: "assets/cheat-preview/menu-visuals.jpg", alt: "303 cheat Visuals menu preview" },
+            { src: "assets/cheat-preview/menu-movement.jpg", alt: "303 cheat Movement menu preview" },
+            { src: "assets/cheat-preview/esp.jpg", alt: "303 cheat ESP preview" },
+            { src: "assets/cheat-preview/gameplay.jpg", alt: "303 cheat gameplay preview" }
+          ]
+        },
+        {
+          card: document.getElementById("robrunCard"),
+          showcase: document.getElementById("robrunShowcase")
+        },
+        {
+          card: document.getElementById("sotCard"),
+          showcase: document.getElementById("sotShowcase")
+        }
+      ];
+      var active = groups[0];
+
+      groups.forEach(function (group) {
+        if (!group.shot || !group.prev || !group.next) return;
+        group.index = 0;
+        group.show = function (i) {
+          group.index = (i + group.shots.length) % group.shots.length;
+          group.shot.src = group.shots[group.index].src;
+          group.shot.alt = group.shots[group.index].alt;
+        };
+        group.prev.addEventListener("click", function () {
+          active = group;
+          group.show(group.index - 1);
+        });
+        group.next.addEventListener("click", function () {
+          active = group;
+          group.show(group.index + 1);
+        });
+        group.shot.addEventListener("click", function () {
+          active = group;
+          openShot();
+        });
+      });
+
+      function isOpen(group) {
+        return !!(group && group.showcase && !group.showcase.classList.contains("hidden"));
+      }
+
+      function setShowcase(openGroup) {
+        groups.forEach(function (group) {
+          if (!group.showcase) return;
+          var open = group === openGroup;
+          group.showcase.classList.toggle("hidden", !open);
+          if (group.card) {
+            group.card.classList.toggle("selected", open);
+            group.card.setAttribute("aria-expanded", open ? "true" : "false");
+          }
+        });
+        if (openGroup) {
+          active = openGroup;
+          window.setTimeout(function () {
+            openGroup.showcase.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 30);
+        }
+      }
+
+      groups.forEach(function (group) {
+        if (!group.card || !group.showcase) return;
+        group.card.addEventListener("click", function () {
+          if (isOpen(group)) setShowcase(null);
+          else setShowcase(group);
+        });
+      });
+
+      function openShot() {
+        if (!lightbox || !lightboxImg || !active || !active.shot) return;
+        lightboxImg.src = active.shot.src;
+        lightboxImg.alt = active.shot.alt;
+        lightbox.classList.remove("hidden");
+        document.body.classList.add("shot-lock");
+      }
+
+      function closeShot() {
+        if (!lightbox) return;
+        lightbox.classList.add("hidden");
+        document.body.classList.remove("shot-lock");
+      }
+
+      function showLightbox(i) {
+        if (!active || !active.show || !active.shot) return;
+        active.show(i);
+        if (lightboxImg) {
+          lightboxImg.src = active.shot.src;
+          lightboxImg.alt = active.shot.alt;
+        }
+      }
+
+      if (lightboxBg) lightboxBg.addEventListener("click", closeShot);
+      if (lightboxClose) lightboxClose.addEventListener("click", closeShot);
+      if (shotPrev) shotPrev.addEventListener("click", function () { showLightbox(active.index - 1); });
+      if (shotNext) shotNext.addEventListener("click", function () { showLightbox(active.index + 1); });
+
+      document.addEventListener("keydown", function (e) {
+        if (lightbox && !lightbox.classList.contains("hidden")) {
+          if (e.key === "Escape") closeShot();
+          else if (e.key === "ArrowLeft") showLightbox(active.index - 1);
+          else if (e.key === "ArrowRight") showLightbox(active.index + 1);
+          return;
+        }
+        var openGroup = groups.filter(isOpen)[0];
+        if (!openGroup || !openGroup.shot || !openGroup.show) return;
+        active = openGroup;
+        if (e.key === "ArrowLeft") openGroup.show(openGroup.index - 1);
+        else if (e.key === "ArrowRight") openGroup.show(openGroup.index + 1);
+      });
+    })();
+  </script>
+  <script src="config.js?v=272"></script>
+  <script src="assets/app-v10.js?v=12"></script>
+</body>
+</html>
