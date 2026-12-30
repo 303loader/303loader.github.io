@@ -8,7 +8,7 @@ window.LOADER_CONFIG = {
 
   // Loader information shown below the download button.
   loaderName: "303 Loader",
-  lastUpdate: "2026-12-30 03:19",
-  version: "2.64.98",
+  lastUpdate: "2026-12-30 03:42",
+  version: "2.64.99",
   status: "Undetected"
 };
