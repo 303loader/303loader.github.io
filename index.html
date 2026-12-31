@@ -46,6 +46,7 @@
     .account-head b{font-size:16px;color:#fff}
     .account-sub{color:#a79db8;font-size:11px}
     .account-section-title{color:#a79db8;font-size:10px;letter-spacing:.14em;margin:14px 0 6px;text-transform:uppercase}
+    .product-list{display:flex;flex-direction:column;gap:8px}
     .product-box{background:#15121d;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:12px}
     .product-name{font-weight:700;font-size:14px;color:#fff}
     .product-meta{color:#a79db8;font-size:12px;margin-top:4px}
@@ -199,17 +200,17 @@
         <button class="product-card" id="cs2Card" type="button" aria-expanded="false" aria-controls="cheatShowcase">
           <div class="product-art"><img src="assets/cheat-preview/cs2-internal.jpg" alt="CS2 Internal"></div>
           <div class="product-name">CS2 INTERNAL</div>
-          <span class="product-status">Undetected</span>
+          <span class="product-status">Available</span>
         </button>
         <button class="product-card" id="robrunCard" type="button" aria-expanded="false" aria-controls="robrunShowcase">
           <div class="product-art"><img src="assets/cheat-preview/robrun-cover.jpg" alt="Rob Run External"></div>
           <div class="product-name">ROB RUN External</div>
-          <span class="product-status">Undetected</span>
+          <span class="product-status">Available</span>
         </button>
         <button class="product-card" id="sotCard" type="button" aria-expanded="false" aria-controls="sotShowcase">
           <div class="product-art"><span class="product-tag" title="Local changes only - no gameplay advantage">Light</span><img src="assets/cheat-preview/sot-external.jpg?v=3" alt="Sea of Thieves Skinchanger"></div>
           <div class="product-name">SEA OF THIEVES Skinchanger</div>
-          <span class="product-status">Undetected</span>
+          <span class="product-status">Available</span>
         </button>
       </div>
       <div class="product-more">More coming soon...</div>
@@ -549,7 +550,7 @@
       <button class="account-close" id="accountClose" type="button" aria-label="Close">&times;</button>
       <div class="account-head"><img id="accountImg" alt=""><div><b id="accountName"></b><div class="account-sub">303 account</div></div></div>
       <div class="account-section-title">303 products</div>
-      <div class="product-box" id="accountProducts"></div>
+      <div class="product-list" id="accountProducts"></div>
       <div class="account-section-title">Profile picture</div>
       <input type="file" id="avatarFile" accept="image/*" class="hidden">
       <button class="account-btn" id="avatarPick" type="button">CHANGE PICTURE</button>
@@ -651,19 +652,27 @@
       }
 
       function tickProductTimer() {
-        if (!productDeadline) return;
-        var left = (productDeadline - Date.now()) / 1000;
-        var el = document.getElementById("productTimeLeft");
-        if (left <= 0) {
-          if (el) el.textContent = "expired";
+        var now = Date.now();
+        var expired = false;
+        var nodes = document.querySelectorAll("[data-product-deadline]");
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var deadline = parseInt(el.getAttribute("data-product-deadline"), 10) || 0;
+          var left = (deadline - now) / 1000;
+          if (left <= 0) {
+            el.textContent = "expired";
+            expired = true;
+          } else {
+            el.textContent = formatTimeLeft(left);
+          }
+        }
+        if (expired) {
           stopProductTimer();
           if (loggedIn && token && !productRefreshing) {
             productRefreshing = true;
             setTimeout(function () { productRefreshing = false; loadProfile(); }, 1200);
           }
-          return;
         }
-        if (el) el.textContent = formatTimeLeft(left);
       }
 
       function startProductTimer() {
@@ -671,33 +680,40 @@
         productTimer = setInterval(tickProductTimer, 1000);
       }
 
-      function renderProducts(product) {
+      function renderProducts(products) {
         stopProductTimer();
-        if (!product) {
-          accountProducts.innerHTML = '<div class="product-name">No active product</div><div class="product-meta">Activate a key in the loader.</div>';
+        if (!Array.isArray(products)) products = products ? [products] : [];
+        if (!products.length) {
+          accountProducts.innerHTML = '<div class="product-box"><div class="product-name">No active licenses</div><div class="product-meta">Activate a key in the loader.</div></div>';
           return;
         }
-        var metaHtml;
-        if (product.active) {
-          if (product.expires) {
-            var remaining = (typeof product.remaining === "number")
-              ? product.remaining
-              : Math.max(0, product.expires - (product.serverNow || Math.floor(Date.now() / 1000)));
-            productDeadline = Date.now() + remaining * 1000;
-            metaHtml =
-              '<div class="product-meta product-active">Time left: <b id="productTimeLeft">' + esc(formatTimeLeft(remaining)) + '</b></div>' +
-              '<div class="product-meta">Active until ' + esc(new Date(product.expires * 1000).toLocaleString()) + '</div>';
-            startProductTimer();
+        var anyTimed = false;
+        var html = products.map(function (product) {
+          var metaHtml;
+          if (product.active) {
+            if (product.expires) {
+              var remaining = (typeof product.remaining === "number")
+                ? product.remaining
+                : Math.max(0, product.expires - Math.floor(Date.now() / 1000));
+              var deadline = Date.now() + remaining * 1000;
+              anyTimed = true;
+              metaHtml =
+                '<div class="product-meta product-active">Time left: <b data-product-deadline="' + deadline + '">' + esc(formatTimeLeft(remaining)) + '</b></div>' +
+                '<div class="product-meta">Active until ' + esc(new Date(product.expires * 1000).toLocaleString()) + '</div>';
+            } else {
+              metaHtml = '<div class="product-meta product-active">Lifetime license</div>';
+            }
           } else {
-            metaHtml = '<div class="product-meta product-active">Lifetime license</div>';
+            metaHtml = '<div class="product-meta">Status: ' + esc(product.status || "inactive") + '</div>';
           }
-        } else {
-          metaHtml = '<div class="product-meta">Status: ' + esc(product.status) + '</div>';
-        }
-        accountProducts.innerHTML =
-          '<div class="product-name">' + esc(product.name) + '</div>' +
-          metaHtml +
-          '<div class="product-meta">Key: ' + esc(product.keyId) + '</div>';
+          return '<div class="product-box">' +
+            '<div class="product-name">' + esc(product.name) + '</div>' +
+            metaHtml +
+            '<div class="product-meta">Key: ' + esc(product.keyId) + '</div>' +
+            '</div>';
+        }).join("");
+        accountProducts.innerHTML = html;
+        if (anyTimed) startProductTimer();
       }
 
       function renderProfile(p) {
@@ -711,7 +727,7 @@
         setAvatar(userImg, userInitial, p.avatar, nickName);
         setAvatar(accountImg, null, p.avatar, nickName);
         accountName.textContent = nickName;
-        renderProducts(p.product);
+        renderProducts(Array.isArray(p.products) ? p.products : (p.product ? [p.product] : []));
         if (p.product && p.product.keyId && !downloadKey.value.trim())
           downloadKey.value = p.product.keyId;
       }
@@ -1043,7 +1059,7 @@
       });
     })();
   </script>
-  <script src="config.js?v=290"></script>
+  <script src="config.js?v=291"></script>
   <script src="assets/app-v10.js?v=12"></script>
 </body>
 </html>
