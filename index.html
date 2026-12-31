@@ -561,8 +561,8 @@
     (function () {
       var API = "https://303-accounts.vanta303.workers.dev";
       var mode = "login";
-      var token = localStorage.getItem("303_token") || "";
-      var nickName = localStorage.getItem("303_nick") || "";
+      var token = sessionStorage.getItem("303_token") || "";
+      var nickName = sessionStorage.getItem("303_nick") || "";
 
       var auth = document.getElementById("auth");
       var nick = document.getElementById("authNick");
@@ -702,7 +702,7 @@
 
       function renderProfile(p) {
         nickName = p.nickname;
-        localStorage.setItem("303_nick", nickName);
+        sessionStorage.setItem("303_nick", nickName);
         auth.classList.add("hidden");
         siteUser.classList.remove("hidden");
         welcomeHero.classList.remove("hidden");
@@ -724,7 +724,7 @@
           body: JSON.stringify({ token: token })
         }).then(function (r) { return r.json(); }).then(function (j) {
           if (j && j.ok) renderProfile(j);
-          else { token = ""; localStorage.removeItem("303_token"); showAuth(); }
+          else { token = ""; sessionStorage.removeItem("303_token"); showAuth(); }
         }).catch(function () { showAuth(); });
       }
 
@@ -763,8 +763,8 @@
           if (res.json && res.json.ok) {
             token = res.json.token;
             nickName = res.json.nickname;
-            localStorage.setItem("303_token", token);
-            localStorage.setItem("303_nick", nickName);
+            sessionStorage.setItem("303_token", token);
+            sessionStorage.setItem("303_nick", nickName);
             form.reset();
             loadProfile();
           } else {
@@ -788,8 +788,8 @@
       };
       document.getElementById("menuLogout").onclick = function () {
         token = "";
-        localStorage.removeItem("303_token");
-        localStorage.removeItem("303_nick");
+        sessionStorage.removeItem("303_token");
+        sessionStorage.removeItem("303_nick");
         location.reload();
       };
       document.getElementById("accountClose").onclick = function () { accountModal.classList.add("hidden"); };
@@ -1043,7 +1043,7 @@
       });
     })();
   </script>
-  <script src="config.js?v=289"></script>
+  <script src="config.js?v=290"></script>
   <script src="assets/app-v10.js?v=12"></script>
 </body>
 </html>
