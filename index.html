@@ -863,6 +863,44 @@
         downloadMsg.className = kind || "";
       }
 
+      // Native-download fallback link (the ticket URL starts a browser-managed
+      // download, which survives slow/HTTP-3 links better than fetch()+blob()).
+      var downloadFallback = document.createElement("a");
+      downloadFallback.style.cssText = "display:none;margin-top:8px;font-size:11px;line-height:1.5;color:#ff9acb;text-decoration:underline;word-break:break-all";
+      downloadFallback.target = "_blank";
+      downloadFallback.rel = "noopener";
+      if (downloadMsg.parentNode)
+        downloadMsg.parentNode.insertBefore(downloadFallback, downloadMsg.nextSibling);
+      function showDownloadFallback(href) {
+        downloadFallback.href = href;
+        downloadFallback.textContent = "If the download does not start automatically, click here.";
+        downloadFallback.style.display = "inline-block";
+      }
+      function downloadErrorText(err) {
+        var msg = (err && err.message) || "Download failed";
+        if (msg === "license required") return "License key required. Enter a valid key.";
+        if (msg === "login required" || msg === "account not found") return "Log in or create an account first.";
+        if (msg === "key belongs to another account") return "This license key belongs to another account.";
+        if (msg === "invalid key") return "Invalid license key.";
+        if (msg === "revoked" || msg === "released") return "This license key is no longer active.";
+        if (msg === "expired" || msg === "license expired") return "This license key has expired.";
+        if (msg === "product mismatch") return "This license key is not valid for this product.";
+        if (msg === "machine mismatch") return "This license key is bound to another PC.";
+        if (msg === "banned") return "This account or PC has been banned.";
+        if (msg === "too many requests") return "Too many attempts. Wait a minute and try again.";
+        if (msg === "Failed to fetch")
+          return "The connection to the download server was interrupted. Retry, switch network/VPN, or disable HTTP/3 (QUIC) in your browser and try again.";
+        return msg;
+      }
+      function startNativeDownload(href) {
+        var a = document.createElement("a");
+        a.href = href;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
       downloadBtn.addEventListener("click", function (e) {
         e.preventDefault();
         if (!loggedIn) {
@@ -883,43 +921,52 @@
           return;
         }
         downloadBusy = true;
+        downloadFallback.style.display = "none";
         setDownloadMsg("Checking account and license...", "");
+        // Ask for a short-lived ticket first; the actual 44 MB loader is then
+        // fetched by the browser's native download manager via GET.
         fetch(API + "/api/download", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ token: token, key: keyValue, direct: true })
+          body: JSON.stringify({ token: token, key: keyValue, ticketOnly: true })
         }).then(function (r) {
           var ct = r.headers.get("content-type") || "";
-          if (!r.ok || ct.indexOf("application/json") === 0) {
-            return r.json().catch(function () { return {}; }).then(function (j) {
-              var err = (j && j.error) || "Download failed";
-              if (err === "license required") err = "License key required. Enter a valid key.";
-              if (err === "login required" || err === "account not found") err = "Log in or create an account first.";
-              if (err === "key belongs to another account") err = "This license key belongs to another account.";
-              if (err === "invalid key") err = "Invalid license key.";
-              if (err === "revoked" || err === "released") err = "This license key is no longer active.";
-              if (err === "expired" || err === "license expired") err = "This license key has expired.";
-              if (err === "product mismatch") err = "This license key is not valid for this product.";
-              if (err === "machine mismatch") err = "This license key is bound to another PC.";
-              if (err === "banned") err = "This account or PC has been banned.";
-              throw new Error(err);
-            });
+          if (ct.indexOf("application/json") !== 0) {
+            // Backward compatibility with an older server that streams the
+            // loader directly from the POST.
+            if (!r.ok) throw new Error("Download failed");
+            return r.blob().then(function (blob) { return { blob: blob }; });
           }
-          return r.blob().then(function (blob) { return { blob: blob }; });
+          return r.json().catch(function () { return {}; }).then(function (j) {
+            if (!r.ok || !j || j.error) throw new Error((j && j.error) || "Download failed");
+            if (j.ticket) return { ticket: j.ticket };
+            if (j.url) return { ticketUrl: j.url };
+            throw new Error("Download failed");
+          });
         }).then(function (res) {
-          var url = URL.createObjectURL(res.blob);
-          var a = document.createElement("a");
-          a.href = url;
-          a.download = "303.exe";
-          document.body.appendChild(a);
-          a.click();
-          a.remove();
-          setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
           downloadBusy = false;
-          setDownloadMsg("License verified. Download started: 303.exe.", "good");
+          if (res && res.blob) {
+            var url = URL.createObjectURL(res.blob);
+            var a = document.createElement("a");
+            a.href = url;
+            a.download = "303.exe";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+            setDownloadMsg("License verified. Download started: 303.exe.", "good");
+            return;
+          }
+          var href;
+          if (res.ticket) href = API + "/api/download?ticket=" + encodeURIComponent(res.ticket);
+          else if (res.ticketUrl) href = API + res.ticketUrl;
+          else throw new Error("Download failed");
+          setDownloadMsg("License verified. Starting download in your browser's download manager...", "good");
+          showDownloadFallback(href);
+          startNativeDownload(href);
         }).catch(function (err) {
           downloadBusy = false;
-          setDownloadMsg((err && err.message) || "Download failed.", "bad");
+          setDownloadMsg(downloadErrorText(err), "bad");
         });
       });
       downloadKey.addEventListener("keydown", function (e) {
